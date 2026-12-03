@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="is-intro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,8 +18,10 @@
     --white: #ffffff;
     --white-50: rgba(255, 255, 255, 0.5);
     --white-20: rgba(255, 255, 255, 0.2);
+    --sub: #dbdbdb;
     --sub-gray: #dedede;
-    --text-gray: #515151;
+    --caption-bg: #3c3c3c;
+    --caption-sub: #d9d9d9;
     --photo-blue: #cee6fc;
     --font-suit: 'SUIT', 'Pretendard', sans-serif;
     --font-pre: 'Pretendard', 'SUIT', sans-serif;
@@ -28,6 +30,7 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  html.is-intro { overflow: hidden; }
   body {
     background: #2b2b2b;
     overflow-x: hidden;
@@ -35,6 +38,7 @@
   }
   img { display: block; }
   a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
 
   /* 1920px 고정 디자인을 화면 너비에 맞게 확대/축소 */
   .page { width: 1920px; zoom: var(--s); }
@@ -45,10 +49,11 @@
     width: 1920px;
     height: 1080px;
     overflow: hidden;
-    background: var(--white);
+    background: #2b2b2b;
   }
   .abs { position: absolute; }
   .bg { position: absolute; left: 0; top: 0; width: 1920.758px; height: 1081px; object-fit: cover; pointer-events: none; }
+  .flip-y { transform: scaleY(-1); }
 
   /* 회전 이미지: 바깥 박스(회전 후 경계) 안에 원본 크기 이미지를 가운데 두고 회전 */
   .rot { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; }
@@ -60,33 +65,64 @@
     font-variation-settings: "opsz" 12, "wdth" 100;
   }
 
-  /* ───────── 1. 썸네일 ───────── */
-  /* Portfolio 그룹 (Group 34118) */
-  #home .r1 { left: 448.97px;  top: 20.24px;  width: 942.578px;  height: 942.578px; }
-  #home .r1 img { width: 893.762px; height: 893.761px; transform: rotate(-3.22deg); }
-  #home .r2 { left: 397px;     top: -53px;    width: 1126.581px; height: 1186px; }
-  #home .r2 img { width: 1001.029px; height: 1069.524px; transform: rotate(7.16deg); }
-  #home .r3 { left: 1145.52px; top: 33.03px;  width: 201.021px;  height: 177.947px; }
-  #home .r3 img { width: 180.911px; height: 153.661px; transform: rotate(8.22deg); }
-  #home .r4 { left: 557.61px;  top: 240.41px; width: 831.142px;  height: 395.569px; }
-  #home .r4 img { width: 800.509px; height: 300.191px; transform: rotate(7deg); }
-  #home .r5 { left: 976.88px;  top: 689.48px; width: 489.38px;   height: 358.401px; }
-  #home .r5 img { width: 440.487px; height: 220.243px; transform: rotate(-20.13deg); }
-  #home .r6 { left: 842.94px;  top: 591.22px; width: 446.1px;    height: 476.083px; }
-  #home .r6 img { width: 436.784px; height: 218.392px; transform: rotate(-50.57deg); }
-  #home .r7 { left: 1578px;    top: 380px;    width: 1255.939px; height: 1255.939px; }
-  #home .r7 img { width: 896px; height: 896px; transform: rotate(-52.62deg); opacity: .6; }
+  /* ───────── 0. 인트로 시퀀스 (약병 → Portfolio) ───────── */
+  .intro {
+    position: fixed; inset: 0; z-index: 100;
+    background: #2b2b2b;
+    overflow: hidden;
+    transition: opacity .8s ease;
+  }
+  .intro.is-done { opacity: 0; pointer-events: none; }
+  /* 인트로 무대: zoom 대신 transform으로 축소해 애니메이션이 GPU에서 매끄럽게 합성되도록 함 */
+  .intro-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: scale(var(--s)); transform-origin: 0 0; overflow: hidden; }
+  /* 장면 A(금속 배경·약병) → 장면 B(레이스·종이). 카메라가 아래로 내려가듯 함께 이동 */
+  .scene { position: absolute; inset: 0; }
+  .scene-b { transform: translateY(1080px); }
+  /* 레이어는 처음엔 숨겨 두고, JS 타임라인(Web Animations)이 차례로 움직임 */
+  .intro .ly { opacity: 0; }
+  .intro .home-title img { clip-path: inset(0 100% 0 0); }   /* Portfolio 글자: 한 글자씩 써지듯 등장 */
+  .intro .f10-paper, .intro .home-paper { transform-origin: 50% 50%; }   /* 종이는 가운데에서 펼쳐짐 */
+  .intro-video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; display: block; pointer-events: none; }
+  .f9-paper { left: 665px; top: 260px; width: 589.383px; height: 557.065px; }
+  .f9-paper img { width: 500px; height: 457px; transform: rotate(12.9deg); }
+  .f10-paper { left: 481px; top: 219px; width: 957.331px; height: 711.03px; }
+  .f10-paper img { width: 880px; height: 587px; transform: rotate(8.53deg); }
 
-  /* ───────── 2. 프로필 정보 ───────── */
-  #about { color: var(--white); font-family: var(--font-suit); font-weight: 600; }
+  /* SKIP: 레이스 도일리 + 테이프 (피그마 3번째 썸네일 디자인) — 누르면 영상만 건너뜀 */
+  .skip {
+    position: absolute; left: 1441px; top: 704px; z-index: 20;
+    width: 366px; height: 270px;
+    overflow: hidden;
+    border: 0; background: none; padding: 0;
+    cursor: pointer;
+    transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .skip:hover, .skip:focus-visible { transform: scale(1.04) rotate(-2deg); }
+  .skip:focus-visible { outline: 2px solid #767678; outline-offset: -6px; }
+  .skip-part { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .skip-part .clip { flex: none; position: relative; overflow: hidden; }
+  .skip-part img { position: absolute; max-width: none; }
+  .skip-tape { left: -45.58px; top: -44.13px; width: 433.917px; height: 325.186px; }
+  .skip-tape .clip { width: 390px; height: 193px; transform: rotate(157.97deg) scaleY(-1); }
+  .skip-tape img { left: 0; top: -52.55%; width: 100%; height: 202.19%; }
+  .skip-doily { left: -1px; top: -3px; width: 258.882px; height: 203.79px; }
+  .skip-doily .clip { width: 202.911px; height: 258.192px; transform: rotate(90.2deg); }
+  .skip-doily img { left: -9.26%; top: -8.04%; width: 119.7%; height: 114.61%; }
+  .skip-label { position: absolute; left: 58px; top: 61px; font-size: 64px; line-height: normal; color: #767678; white-space: nowrap; pointer-events: none; }
 
-  .lace-top { left: 1582px; top: -470px; width: 1131.769px; height: 1131.769px; }
-  .lace-top img { width: 815.425px; height: 815.425px; transform: rotate(-33.94deg); opacity: .6; }
+  /* ───────── 1. 썸네일 (인트로 마지막 장면) ───────── */
+  .home-paper { left: 397px;     top: -53px;  width: 1126.581px; height: 1186px; }
+  .home-paper img { width: 1001.029px; height: 1069.524px; transform: rotate(7.16deg); }
+  .home-clip  { left: 1144px;    top: 0;      width: 201.021px;  height: 177.947px; }
+  .home-clip img { width: 180.911px; height: 153.661px; transform: rotate(8.22deg); }
+  .home-title { left: 550px;     top: 203px;  width: 831.142px;  height: 395.569px; }
+  .home-title img { width: 800.509px; height: 300.191px; transform: rotate(7deg); }
+  .home-pill1 { left: 1067.94px; top: 722px;  width: 489.38px;   height: 358.401px; }
+  .home-pill1 img { width: 440.487px; height: 220.243px; transform: rotate(-20.13deg); }
+  .home-pill2 { left: 975px;     top: 604px;  width: 446.1px;    height: 476.083px; }
+  .home-pill2 img { width: 436.784px; height: 218.392px; transform: rotate(-50.57deg); }
 
   /* ───────── 상단바 + 구름 알약 버튼 (2·3·4 섹션 공통) ───────── */
-  /* 상단바는 구름의 세로 중앙에 맞추고, 상단바 윗변을 섹션 구분선(y 86.5~87.5)에 맞춤
-     → 상단바 top = 86.5px, 높이 59px, 구름 높이 132.438px
-     → topbar top = 86.5 + 59/2 - 132.438/2 = 49.78px */
   .topbar {
     position: absolute;
     left: 1252px; top: 49.78px;
@@ -121,18 +157,6 @@
   }
   .nav a { color: var(--white-50); transition: color .2s; }
   .nav a:hover, .nav a:focus-visible, .nav a.is-active { color: var(--white); }
-  /* 밝은 배경(Archive): 배경 색이 비치는 반투명 유리 재질 */
-  .topbar.on-light .nav {
-    background: linear-gradient(135deg, rgba(130, 138, 155, 0.40), rgba(95, 103, 120, 0.32));
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    box-shadow: 0 4px 16px rgba(80, 90, 110, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(10px) saturate(140%);
-    -webkit-backdrop-filter: blur(10px) saturate(140%);
-  }
-  .topbar.on-light .nav a { color: rgba(255, 255, 255, 0.7); text-shadow: 0 1px 3px rgba(60, 70, 90, 0.35); }
-  .topbar.on-light .nav a:hover,
-  .topbar.on-light .nav a:focus-visible,
-  .topbar.on-light .nav a.is-active { color: var(--white); }
 
   .cloud-btn {
     position: absolute;
@@ -141,7 +165,6 @@
     overflow: hidden;
     border: 0; background: none; padding: 0;
     cursor: pointer;
-    /* 구름 모양을 따라가는 그림자 (2겹: 넓게 퍼지는 그림자 + 가까운 진한 그림자) */
     filter: drop-shadow(0 14px 18px rgba(30, 40, 70, 0.28))
             drop-shadow(0 4px 5px rgba(30, 40, 70, 0.22));
     transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
@@ -152,135 +175,213 @@
   .topbar.is-open .cloud-btn { transform: rotate(-8deg); }
   .topbar.is-open .cloud-btn:hover { transform: rotate(-8deg) scale(1.06); }
 
-  .intro { left: 183px; top: 179px; width: 810px; font-size: 36px; line-height: 42px; }
+  /* 오른쪽 세로 레이스 띠 (프로필·Archive) */
+  .lace-v { display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .lace-v .lace-inner { flex: none; position: relative; transform: rotate(-89.86deg) scaleY(-1); }
+  .lace-v .lace-clip { position: absolute; inset: 0; overflow: hidden; opacity: .6; }
+  .lace-v img { position: absolute; max-width: none; top: -13.64%; height: 113.64%; }
 
-  .photo { left: 183px; top: 328px; width: 350px; height: 400px; background: var(--photo-blue); }
+  /* ───────── 2. 프로필 정보 ───────── */
+  #about { color: var(--white); font-family: var(--font-suit); }
 
-  .id-card { left: 183px; top: 763px; width: 350px; display: flex; flex-direction: column; gap: 30px; }
-  .id-name { display: flex; align-items: flex-end; gap: 10px; }
-  .id-name strong { font-weight: 600; font-size: 48px; height: 37px; display: flex; align-items: center; }
-  .id-name span   { font-size: 24px; height: 19px; color: var(--sub-gray); display: flex; align-items: center; }
-  .id-info { display: flex; flex-direction: column; gap: 10px; font-size: 20px; }
-  .id-info li { list-style: none; height: 16px; display: flex; align-items: center; }
+  .lace-about { left: 1826.25px; top: -0.5px; width: 104.265px; height: 1082.316px; }
+  .lace-about .lace-inner { width: 1082.063px; height: 101.542px; }
+  .lace-about img { left: -36.5%; width: 136.5%; }
 
-  .block-title { font-size: 24px; line-height: 29px; }
+  .profile { left: 183px; top: 215px; width: 406px; display: flex; flex-direction: column; gap: 47px; }
+  .photo { width: 100%; height: 465px; background: var(--photo-blue); }
+  .id-card { width: 350px; display: flex; flex-direction: column; gap: 30px; font-weight: 600; }
+  .id-name { display: flex; align-items: flex-end; gap: 10px; white-space: nowrap; }
+  .id-name strong { font-weight: 600; font-size: 48px; line-height: normal; }
+  .id-name span   { font-size: 24px; line-height: 40px; color: var(--sub-gray); }
+  .id-info { width: 197px; display: flex; flex-direction: column; gap: 10px; font-size: 20px; }
+  .id-info li { height: 16px; display: flex; align-items: center; }
 
-  .education { left: 692px; top: 334px; width: 527px; display: flex; flex-direction: column; gap: 20px; }
-  .edu-list { list-style: none; font-size: 16px; line-height: 20px; white-space: nowrap; }
-  .edu-list li { display: grid; grid-template-columns: 197px 1fr; padding-left: 4px; }
-  .edu-list li:first-child { height: 45px; }
-  .edu-list li:last-child  { height: 40px; }
-
-  .certification { left: 1307px; top: 334px; width: 299px; display: flex; flex-direction: column; gap: 10px; }
-  .certification ul { list-style: disc; font-size: 16px; line-height: 20px; }
-  .certification li { margin-left: 24px; }
-
-  .activities { left: 691px; top: 493px; width: 599px; display: flex; flex-direction: column; gap: 20px; }
-  .activities .block-title { letter-spacing: -1.26px; }
-  .act-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: -1.26px; }
-  .act-list li { display: grid; grid-template-columns: 154px 1fr; }
-
-  .skills-title { left: 1311px; top: 493px; }
-  .skills { left: 1311px; top: 546px; width: 311px; list-style: none; font-size: 16px; letter-spacing: -1.26px; }
-  .skills li { display: grid; grid-template-columns: 146px auto; align-items: center; height: 29px; }
-  .skills li.wide { grid-template-columns: 1fr; height: auto; row-gap: 10px; }
-  .skills li.wide .skill-name { line-height: 19px; }
-  .level { display: flex; gap: 10px; }
-  .level i {
-    width: 20px; height: 15px; border-radius: 3px;
-    border: 1px solid var(--white);
+  .intro-copy {
+    left: 661.81px; top: 270px; transform: translateY(-50%);
+    font-size: 40px; line-height: 1.4; font-weight: 600; letter-spacing: -0.8px;
+    white-space: nowrap;
   }
+  .intro-copy strong { display: block; font-weight: 800; font-size: 46px; letter-spacing: -0.92px; }
+
+  .block-title { font-weight: 900; font-size: 16px; line-height: normal; }
+
+  /* 연도 + 항목 (EDUCATION / EXPERIENCES 공통) */
+  .timeline { display: flex; flex-direction: column; font-weight: 700; line-height: normal; white-space: nowrap; }
+  .timeline li { display: flex; flex-direction: column; gap: 7.35px; }
+  .timeline time { font-size: 14.7px; color: var(--sub); }
+  .timeline .what { display: flex; align-items: flex-end; gap: 7px; }
+  .timeline .what b { font-weight: 700; font-size: 17px; }
+  .timeline .what small { font-size: 15px; color: var(--sub); }
+  .timeline .what.stack { flex-direction: column; align-items: flex-start; }
+  .timeline .what.cols { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 11px; row-gap: 7.35px; align-items: end; }
+
+  .education { left: 661.81px; top: 372px; width: 553.35px; display: flex; flex-direction: column; gap: 21px; }
+  .education .timeline { gap: 10.5px; }
+  .education .what { gap: 10px; }
+
+  .skills { left: 661.81px; top: 564px; width: 247px; display: flex; flex-direction: column; gap: 15px; }
+  .skill-list { display: flex; flex-direction: column; gap: 8px; }
+  .skill-list li { display: grid; grid-template-columns: 151px auto; align-items: center; height: 21px; }
+  .skill-name { font-weight: 700; font-size: 17px; letter-spacing: -1.26px; white-space: nowrap; }
+  .level { display: flex; gap: 4px; }
+  .level i { width: 15px; height: 15px; border-radius: 3px; border: 1px solid var(--white); }
   .level i.on { background: var(--white); }
 
+  .certification { left: 661.81px; top: 875px; width: 177px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
+  .certification li { font-weight: 600; line-height: normal; }
+
+  .experiences { left: 1324.49px; top: 314px; width: 358px; display: flex; flex-direction: column; gap: 16px; }
+  .experiences .timeline { gap: 16px; }
+
   /* ───────── 3. Projects ───────── */
-  .projects-head { left: 200px; top: 98px; width: 388px; display: flex; flex-direction: column; gap: 10px; color: var(--white); font-family: var(--font-pre); }
-  .projects-head h2 { font-weight: 600; font-size: 40px; line-height: 48px; }
-  .projects-head p  { font-weight: 500; font-size: 16px; line-height: 19px; }
+  .section-head { display: flex; flex-direction: column; gap: 10px; color: var(--white); font-family: var(--font-pre); }
+  .section-head h2 { font-weight: 600; font-size: 40px; line-height: normal; }
+  .section-head p  { font-weight: 500; font-size: 16px; line-height: normal; }
   .divider { left: 120px; top: 86.5px; width: 1680px; height: 1px; }
 
-  .project-card {
-    left: 310px; top: 242px; width: 1300px; height: 731px;
-    overflow: hidden; cursor: pointer;
-  }
-  .project-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-  .project-card:hover img { transform: scale(1.02); }
+  .projects-head { left: 120px; top: 113px; width: 388px; }
+  .lace-side { left: 1764.06px; top: 0; width: 157.011px; height: 1087px; object-fit: cover; opacity: .6; transform: rotate(180deg); pointer-events: none; }
 
-  /* 레이스 띠: 오른쪽, 180° 회전 */
-  .lace-side { left: 1765px; top: 2px; width: 155.711px; height: 1078px; object-fit: cover; opacity: .6; transform: rotate(180deg); pointer-events: none; }
+  .monitor { left: 262px; top: 113px; width: 1396px; height: 931px; object-fit: cover; pointer-events: none; }
+  .project-screen {
+    left: 577px; top: 273px; width: 781px; height: 461px;
+    border-radius: 3px; overflow: hidden; cursor: pointer;
+  }
+  .project-screen img {
+    position: absolute; left: -1.91%; top: -0.01%; width: 104.85%; height: 100.02%; max-width: none;
+    transition: transform .6s ease;
+  }
+  .project-screen:hover img { transform: scale(1.02); }
 
   /* ───────── 4. Archive ───────── */
-  #archive { height: 1076px; }
-  .bg-archive { position: absolute; left: 0; top: 0; width: 1920px; height: 2018px; object-fit: cover; object-position: bottom; pointer-events: none; }
-  /* 하단 레이스 (세로 반전) */
-  .lace-bottom { left: 0; bottom: 0; width: 1920px; height: 132px; overflow: hidden; transform: scaleY(-1); pointer-events: none; }
-  .lace-bottom img { position: absolute; left: 0; top: -13.64%; width: 100%; height: 113.64%; max-width: none; }
+  #archive { height: 1999px; }
+  .bg-archive { position: absolute; left: 0; top: 0; width: 1920px; height: 2018px; object-fit: fill; pointer-events: none; }
+  .archive-head { left: 121px; top: 133px; width: 401px; }
 
-  .archive-head { left: 121px; top: 133px; width: 401px; display: flex; flex-direction: column; gap: 10px; color: #000; font-family: var(--font-pre); }
-  .archive-head h2 { font-weight: 600; font-size: 40px; line-height: 48px; }
-  .archive-head p  { font-weight: 500; font-size: 16px; line-height: 19px; }
+  .lace-archive { left: 1837px; top: 0; width: 142.409px; height: 1998.581px; }
+  .lace-archive .lace-inner { width: 1998.242px; height: 137.379px; }
+  .lace-archive img { left: 0; width: 100%; }
 
-  .slider {
-    left: 120px; top: 279px; width: 1680px; height: 560px;
-    background: rgba(255, 255, 255, 0.7);
-    padding: 28px 70px;
-    border-radius: 10px;
-    overflow: hidden;
-    cursor: grab;
-    user-select: none;
-    touch-action: pan-y;
+  .gallery {
+    left: 264px; top: 319px;
+    display: grid; grid-template-columns: repeat(3, 400px); column-gap: 100px; row-gap: 159px;
   }
-  .slider.is-dragging { cursor: grabbing; }
-  .slide-track { display: flex; gap: 50px; width: max-content; will-change: transform; }
-  .art { width: 450px; display: flex; flex-direction: column; gap: 15px; font-family: var(--font-pre); }
-  .art-img { width: 450px; height: 450px; border-radius: 10px; overflow: hidden; }
-  .art-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; -webkit-user-drag: none; }
+  .art { position: relative; width: 400px; height: 401px; }
+  .art-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; object-position: bottom; pointer-events: none; }
+  .art-img { position: absolute; left: 50px; top: 50px; width: 300px; height: 300px; border-radius: 10px; overflow: hidden; }
+  .art-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
   .art:hover .art-img img { transform: scale(1.04); }
-  .art figcaption { display: flex; flex-direction: column; gap: 3px; }
-  .art strong { font-weight: 500; font-size: 16px; line-height: 19px; color: #000; }
-  .art span   { font-weight: 400; font-size: 14px; line-height: 17px; color: var(--text-gray); }
+  .art figcaption {
+    position: absolute; left: 0; top: 414px;
+    display: flex; flex-direction: column; gap: 3px;
+    padding: 8px 9px;
+    background: var(--caption-bg);
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+    font-family: var(--font-pre); line-height: normal; white-space: nowrap;
+  }
+  .art strong { font-weight: 500; font-size: 16px; color: var(--white); }
+  .art span   { font-weight: 400; font-size: 14px; color: var(--caption-sub); }
+
+  /* ───────── 5. Footer ───────── */
+  .footer { height: 720px; }
+  .footer .bg { top: -361px; }
+  .pills { position: absolute; inset: 0; visibility: hidden; }   /* 푸터가 보일 때 떨어지기 시작 */
+  .pills.is-on { visibility: visible; }
+  .pill { will-change: transform, translate, rotate; }   /* 알약마다 별도 레이어 → 마우스에 반응해 움직일 때 다시 그리지 않음 */
+  .pill img { object-fit: cover; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .intro { display: none; }
+  }
 </style>
+<noscript><style>.intro { display: none; } html.is-intro { overflow: auto; }</style></noscript>
 </head>
 <body>
+
+<!-- 0. 인트로 시퀀스: 약병이 열리고 Portfolio 카드가 완성되면 첫 화면으로 이어짐 -->
+<div class="intro" id="intro" aria-label="인트로 애니메이션">
+  <div class="intro-stage">
+    <!-- 장면 A: 개인 프로필 인트로 영상 (약병 → 뚜껑 열림 → 알약이 쏟아져 퍼짐) -->
+    <div class="scene" id="i-sceneA">
+      <video class="intro-video" id="i-video" src="images/v2/intro-profile.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+    </div>
+
+    <!-- 장면 B: 레이스 위 종이 → 첫 화면(#home)과 같은 구성으로 완성 -->
+    <div class="scene scene-b" id="i-sceneB">
+      <img class="bg" src="images/v2/bg-lace.webp" alt="">
+      <div class="rot ly f9-paper"   id="i-p9"><img src="images/v2/intro-09-paper.webp" alt=""></div>
+      <div class="rot ly f10-paper"  id="i-p10"><img src="images/v2/intro-10-paper.webp" alt=""></div>
+      <div class="rot ly home-paper" id="i-paper"><img src="images/v2/home-paper.webp" alt=""></div>
+      <div class="rot ly home-clip"  id="i-clip"><img src="images/v2/home-clip.webp" alt=""></div>
+      <div class="rot home-title"    id="i-title"><img src="images/v2/home-title.webp" alt=""></div>
+      <div class="rot ly home-pill1" id="i-pill1"><img src="images/v2/home-pill1.webp" alt=""></div>
+      <div class="rot ly home-pill2" id="i-pill2"><img src="images/v2/home-pill2.webp" alt=""></div>
+    </div>
+
+    <button type="button" class="skip" id="skip" aria-label="인트로 영상 건너뛰기">
+      <span class="skip-part skip-tape"><span class="clip"><img src="images/v2/skip-tape.webp" alt=""></span></span>
+      <span class="skip-part skip-doily"><span class="clip"><img src="images/v2/skip-doily.webp" alt=""></span></span>
+      <span class="skip-label serif">SKIP</span>
+    </button>
+  </div>
+</div>
+
 <div class="page">
 
   <!-- 1. 썸네일 -->
   <section class="screen" id="home">
-    <img class="bg" src="images/bg-metal.webp" alt="">
-    <div class="rot r7"><img src="images/lace-hanky.webp" alt=""></div>
-    <div class="rot r1"><img src="images/thumb-lace.webp" alt=""></div>
-    <div class="rot r2"><img src="images/thumb-paper.webp" alt=""></div>
-    <div class="rot r3"><img src="images/thumb-clip.webp" alt=""></div>
-    <div class="rot r4"><img src="images/thumb-title.webp" alt="Portfolio"></div>
-    <div class="rot r5"><img src="images/thumb-pill1.webp" alt=""></div>
-    <div class="rot r6"><img src="images/thumb-pill2.webp" alt=""></div>
+    <img class="bg" src="images/v2/bg-lace.webp" alt="">
+    <div class="rot home-paper"><img src="images/v2/home-paper.webp" alt=""></div>
+    <div class="rot home-clip"><img src="images/v2/home-clip.webp" alt=""></div>
+    <div class="rot home-title"><img src="images/v2/home-title.webp" alt="Portfolio"></div>
+    <div class="rot home-pill1"><img src="images/v2/home-pill1.webp" alt=""></div>
+    <div class="rot home-pill2"><img src="images/v2/home-pill2.webp" alt=""></div>
   </section>
 
   <!-- 2. 프로필 정보 -->
   <section class="screen" id="about">
-    <img class="bg" src="images/bg-metal.webp" alt="">
+    <img class="bg" src="images/v2/bg-metal.webp" alt="">
 
-    <div class="abs photo" aria-label="프로필 사진"></div>
-
-    <div class="abs id-card">
-      <div class="id-name"><strong>이지희</strong><span>LEE JIHEE</span></div>
-      <ul class="id-info">
-        <li>1997.08.09</li>
-        <li>victoryjhl@naver.com</li>
-      </ul>
+    <div class="abs profile">
+      <div class="photo" role="img" aria-label="프로필 사진"></div>
+      <div class="id-card">
+        <div class="id-name"><strong>이지희</strong><span>LEE JIHEE</span></div>
+        <ul class="id-info">
+          <li>1997.08.09</li>
+          <li>victoryjhl@naver.com</li>
+        </ul>
+      </div>
     </div>
+
+    <p class="abs intro-copy">정돈된 구조에 몽환적인 비주얼을 더해,<strong>감각적인 브랜드 경험을 설계합니다</strong></p>
 
     <div class="abs education">
-      <h3 class="block-title serif">EDUCATION</h3>
-      <ul class="edu-list">
-        <li><span>2020.02</span><span>목포대학교 미술학과 졸업<br>(미술학전공, 문화컨텐츠창작 복수전공)</span></li>
-        <li><span>2026.05 - 2026.12</span><span>고용노동부 직업훈련<br>AI기반 UIUX 웹디자인&amp; 웹퍼블리셔 양성과정 수료</span></li>
+      <h3 class="block-title">EDUCATION</h3>
+      <ul class="timeline">
+        <li><time>2020.02</time><span class="what"><b>목포대학교 미술학과 졸업</b><small>미술학전공, 문화컨텐츠창작 복수전공</small></span></li>
+        <li><time>2026.12</time><span class="what"><b>AI기반 UIUX 웹디자인&amp; 웹퍼블리셔 양성과정 수료</b><small>고용노동부 직업훈련</small></span></li>
       </ul>
     </div>
 
-    <h3 class="abs block-title serif skills-title">SKILLS</h3>
+    <div class="abs skills">
+      <h3 class="block-title">SKILLS</h3>
+      <ul class="skill-list">
+        <li><span class="skill-name">Adobe Photoshop</span><span class="level" data-level="3"></span></li>
+        <li><span class="skill-name">Adobe Illustrator</span><span class="level" data-level="3"></span></li>
+        <li><span class="skill-name">Figma</span><span class="level" data-level="4"></span></li>
+        <li><span class="skill-name">Notion</span><span class="level" data-level="4"></span></li>
+        <li><span class="skill-name">Html5, Css3</span><span class="level" data-level="3"></span></li>
+        <li><span class="skill-name">vibe coding</span><span class="level" data-level="3"></span></li>
+        <li><span class="skill-name">AI</span><span class="level" data-level="4"></span></li>
+        <li><span class="skill-name">google flow</span><span class="level" data-level="3"></span></li>
+        <li><span class="skill-name">Claude code</span><span class="level" data-level="4"></span></li>
+      </ul>
+    </div>
 
     <div class="abs certification">
-      <h3 class="block-title serif">CERTIFICATION</h3>
+      <h3 class="block-title">CERTIFICATION</h3>
       <ul>
         <li>ACP(포토샵, 일러스트)</li>
         <li>컴퓨터그래픽스 기능사 필기</li>
@@ -288,34 +389,24 @@
       </ul>
     </div>
 
-    <p class="abs intro">정돈된 구조 위에 몽환적인 비주얼을 더해,<br>감각적인 브랜드 경험을 설계하는 디자이너 이지희입니다.</p>
-
-    <div class="abs activities">
-      <h3 class="block-title serif">Activities</h3>
-      <ul class="act-list">
-        <li><span>2025.06</span><span>압구정 빈칸 LAYER SOUND 전시</span></li>
-        <li><span>2025.04</span><span>압구정 빈칸 어쩌다가 드로잉잉 season4 전시</span></li>
-        <li><span>2024.12</span><span>더 현대 서울’oop happening #house papty’<br>팝업 내 pixpills 쇼룸 2024 애뉴얼 아트북 artist navigator 참여</span></li>
-        <li><span>2024.12</span><span>압구정 빈칸 겨울밤 슈톨렌 전시</span></li>
-        <li><span>2024.11</span><span>압구정 빈칸 POFOMANCE 전시</span></li>
-        <li><span>2024.09 - 2024.10</span><span>압구정 빈칸 일렁일러닷R 전시</span></li>
-        <li><span>2020.08 - 2020.12</span><span>목포대학교 박물관 미정리 유물관리보조원</span></li>
-        <li><span>2019.06 - 2020.01</span><span>목포 노적봉미술관 평화- 소통의 헤르츠 전시</span></li>
-        <li><span>2016.04 - 2019.12</span><span>미술대학 사진동아리 포커스 정기 전시(연간 1회), 미술대학 정기 전시 (연간 4회)</span></li>
+    <div class="abs experiences">
+      <h3 class="block-title">EXPERIENCES</h3>
+      <ul class="timeline">
+        <li><time>2025.06</time><span class="what"><b>LAYER SOUND 전시</b><small>압구정 빈칸</small></span></li>
+        <li><time>2025.04</time><span class="what"><b>어쩌다가 드로잉잉 season4 전시</b><small>압구정 빈칸</small></span></li>
+        <li><time>2024.12</time><span class="what stack"><b>pixpills 쇼룸 2024 애뉴얼 아트북 artist navigator</b><small>더 현대 서울’oop happening #house papty’</small></span></li>
+        <li><time>2024.12</time><span class="what"><b>겨울밤 슈톨렌 전시</b><small>압구정 빈칸</small></span></li>
+        <li><time>2024.11</time><span class="what"><b>POFOMANCE 전시</b><small>압구정 빈칸</small></span></li>
+        <li><time>2024.09 -2024.10</time><span class="what"><b>일렁일러닷R 전시</b><small>압구정 빈칸</small></span></li>
+        <li><time>2020.08 - 2020. 12</time><span class="what"><b>미정리 유물관리보조원</b><small>목포대학교 박물관</small></span></li>
+        <li><time>2019.06 - 2020.01</time><span class="what"><b>평화-소통의 헤르츠 전시</b><small>목포 노적봉미술관</small></span></li>
+        <li><time>2016.04 - 2019.12</time><span class="what cols"><b>사진 동아리 포커스 정기 전시</b><small>연간 1회</small><b>미술대학 정기 전시</b><small>연간 4회</small></span></li>
       </ul>
     </div>
 
-    <ul class="abs skills serif">
-      <li><span class="skill-name">Adobe Photoshop</span><span class="level" data-level="3"></span></li>
-      <li><span class="skill-name">Adobe Illustrator</span><span class="level" data-level="3"></span></li>
-      <li><span class="skill-name">Figma</span><span class="level" data-level="4"></span></li>
-      <li><span class="skill-name">Notion</span><span class="level" data-level="4"></span></li>
-      <li><span class="skill-name">Html5, Css3</span><span class="level" data-level="3"></span></li>
-      <li><span class="skill-name">vibe coding</span><span class="level" data-level="3"></span></li>
-      <li class="wide"><span class="skill-name">Ai ( gpt, gemini, claude, codex, antigravity, google flow)</span><span class="level" data-level="4"></span></li>
-    </ul>
-
-    <div class="rot lace-top"><img src="images/lace-hanky.webp" alt=""></div>
+    <div class="abs lace-v lace-about">
+      <div class="lace-inner"><div class="lace-clip"><img src="images/v2/lace-strip.webp" alt=""></div></div>
+    </div>
 
     <div class="topbar">
       <nav class="nav" id="nav-about">
@@ -330,16 +421,18 @@
 
   <!-- 3. Projects -->
   <section class="screen" id="projects">
-    <img class="bg" src="images/bg-projects.webp" alt="" style="width:1920px">
-    <img class="abs divider" src="images/line-projects.svg" width="1680" height="1" alt="">
-    <figure class="abs project-card">
-      <img src="images/project-wiketea.webp" alt="WIKETEA — 감정 맞춤 DIY 믹솔로지 티 브랜드">
-    </figure>
-    <img class="abs lace-side" src="images/lace-strip.webp" alt="">
-    <div class="abs projects-head">
+    <img class="bg flip-y" src="images/v2/bg-projects.webp" alt="">
+    <img class="abs divider" src="images/v2/line-projects.svg" width="1680" height="1" alt="">
+    <img class="abs lace-side" src="images/v2/lace-sharp.webp" alt="">
+    <div class="abs section-head projects-head">
       <h2>Projects</h2>
       <p>기획부터 화면 설계까지 진행한 핵심 프로젝트들을 소개합니다.</p>
     </div>
+
+    <img class="abs monitor" src="images/v2/monitor.webp" alt="">
+    <figure class="abs project-screen">
+      <img src="images/v2/project-wiketea.webp" alt="WIKETEA — 감정 맞춤 DIY 믹솔로지 티 브랜드">
+    </figure>
 
     <div class="topbar">
       <nav class="nav" id="nav-projects">
@@ -354,30 +447,31 @@
 
   <!-- 4. Archive -->
   <section class="screen" id="archive">
-    <img class="bg-archive" src="images/bg-archive.webp" alt="">
-    <img class="abs divider" src="images/line-archive.svg" width="1680" height="1" alt="">
+    <img class="bg-archive" src="images/v2/bg-archive.webp" alt="">
+    <img class="abs divider" src="images/v2/line-archive.svg" width="1680" height="1" alt="">
 
-    <div class="abs archive-head">
+    <div class="abs section-head archive-head">
       <h2>Archive</h2>
       <p>디자인의 완성도를 높이는 시각적 표현과 캐릭터 기획 기록입니다</p>
     </div>
 
-    <div class="abs slider" id="slider">
-      <div class="slide-track">
-        <figure class="art"><div class="art-img"><img src="images/art-01.webp" alt="Pill dispenser"></div><figcaption><strong>Pill dispenser</strong><span>2024. Digital drawing</span></figcaption></figure>
-        <figure class="art"><div class="art-img"><img src="images/art-02.webp" alt="Dream Aurora"></div><figcaption><strong>Dream Aurora</strong><span>2024. Digital drawing</span></figcaption></figure>
-        <figure class="art"><div class="art-img"><img src="images/art-03.webp" alt="OVER TIME"></div><figcaption><strong>OVER TIME</strong><span>2025. Digital drawing</span></figcaption></figure>
-        <figure class="art"><div class="art-img"><img src="images/art-04.webp" alt="Whisper of the Forest"></div><figcaption><strong>Whisper of the Forest</strong><span>2025. Digital drawing</span></figcaption></figure>
-        <figure class="art"><div class="art-img"><img src="images/art-05.webp" alt="Good night, Sweet dreams"></div><figcaption><strong>Good night, Sweet dreams</strong><span>2024. Digital drawing, Acrylic printing</span></figcaption></figure>
-        <figure class="art"><div class="art-img"><img src="images/art-06.webp" alt="Trick or trick"></div><figcaption><strong>Trick or trick</strong><span>2024. Digital drawing</span></figcaption></figure>
-        <figure class="art"><div class="art-img"><img src="images/art-07.webp" alt="Make a wish"></div><figcaption><strong>Make a wish</strong><span>2024. Digital drawing, Acrylic printing</span></figcaption></figure>
-        <figure class="art"><div class="art-img"><img src="images/art-08.webp" alt="A Little Light, A Little Wish"></div><figcaption><strong>A Little Light, A Little Wish</strong><span>2025. Digital drawing</span></figcaption></figure>
-      </div>
+    <div class="abs gallery">
+      <figure class="art"><img class="art-frame" src="images/v2/frame-mockup.webp" alt=""><div class="art-img"><img src="images/v2/art-01.webp" alt="Pill dispenser"></div><figcaption><strong>Pill dispenser</strong><span>2024. Digital drawing</span></figcaption></figure>
+      <figure class="art"><img class="art-frame" src="images/v2/frame-mockup.webp" alt=""><div class="art-img"><img src="images/v2/art-02.webp" alt="Dream Aurora"></div><figcaption><strong>Dream Aurora</strong><span>2024. Digital drawing</span></figcaption></figure>
+      <figure class="art"><img class="art-frame" src="images/v2/frame-mockup.webp" alt=""><div class="art-img"><img src="images/v2/art-03.webp" alt="OVER TIME"></div><figcaption><strong>OVER TIME</strong><span>2025. Digital drawing</span></figcaption></figure>
+      <figure class="art"><img class="art-frame" src="images/v2/frame-mockup.webp" alt=""><div class="art-img"><img src="images/v2/art-04.webp" alt="Good night, Sweet dreams"></div><figcaption><strong>Good night, Sweet dreams</strong><span>2024. Digital drawing, Acrylic printing</span></figcaption></figure>
+      <figure class="art"><img class="art-frame" src="images/v2/frame-mockup.webp" alt=""><div class="art-img"><img src="images/v2/art-05.webp" alt="Trick or trick"></div><figcaption><strong>Trick or trick</strong><span>2024. Digital drawing</span></figcaption></figure>
+      <figure class="art"><img class="art-frame" src="images/v2/frame-mockup.webp" alt=""><div class="art-img"><img src="images/v2/art-06.webp" alt="Make a wish"></div><figcaption><strong>Make a wish</strong><span>2024. Digital drawing, Acrylic printing</span></figcaption></figure>
+      <figure class="art"><img class="art-frame" src="images/v2/frame-mockup.webp" alt=""><div class="art-img"><img src="images/v2/art-07.webp" alt="A Little Light, A Little Wish"></div><figcaption><strong>A Little Light, A Little Wish</strong><span>2025. Digital drawing</span></figcaption></figure>
+      <figure class="art"><img class="art-frame" src="images/v2/frame-mockup.webp" alt=""><div class="art-img"><img src="images/v2/art-08.webp" alt="Whisper of the Forest"></div><figcaption><strong>Whisper of the Forest</strong><span>2025. Digital drawing</span></figcaption></figure>
+      <figure class="art"><img class="art-frame" src="images/v2/frame-mockup.webp" alt=""><div class="art-img"><img src="images/v2/art-09.webp" alt="Delivery from Space"></div><figcaption><strong>Delivery from Space</strong><span>2024. Digital drawing</span></figcaption></figure>
     </div>
 
-    <div class="abs lace-bottom"><img src="images/lace-bottom.webp" alt=""></div>
+    <div class="abs lace-v lace-archive">
+      <div class="lace-inner"><div class="lace-clip"><img src="images/v2/lace-strip.webp" alt=""></div></div>
+    </div>
 
-    <div class="topbar on-light">
+    <div class="topbar">
       <nav class="nav" id="nav-archive">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
@@ -387,6 +481,12 @@
       <button type="button" class="cloud-btn" aria-expanded="false" aria-controls="nav-archive" aria-label="메뉴 열기"><img src="images/deco-2283.webp" alt=""></button>
     </div>
   </section>
+
+  <!-- 5. Footer: 알약이 한 알씩 떨어져 바닥에 쌓임 (스크립트에서 생성) -->
+  <footer class="screen footer" id="footer">
+    <img class="bg flip-y" src="images/v2/bg-footer.webp" alt="">
+    <div class="pills" id="pills" aria-hidden="true"></div>
+  </footer>
 
 </div>
 
@@ -401,6 +501,7 @@
   // 스킬 레벨 칸 (5칸 중 data-level 만큼 채움)
   document.querySelectorAll('.level').forEach(function (el) {
     var n = +el.dataset.level;
+    el.setAttribute('aria-label', '5단계 중 ' + n);
     for (var i = 0; i < 5; i++) {
       var box = document.createElement('i');
       if (i < n) box.className = 'on';
@@ -418,51 +519,379 @@
     });
   });
 
-  // Archive 슬라이드: 자동으로 부드럽게 무한 회전 (마우스를 올리면 잠시 멈춤, 드래그로 넘기기 가능)
-  var slider = document.getElementById('slider');
-  var track = slider.querySelector('.slide-track');
-  var originals = Array.prototype.slice.call(track.children);
-  originals.forEach(function (item) {          // 끊김 없이 이어지도록 한 벌 복제
-    var clone = item.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    track.appendChild(clone);
-  });
-  var GAP = 50;
-  var period = 0;                              // 원본 한 벌의 길이(px)
-  function measure() { period = originals.length * (originals[0].offsetWidth + GAP); }
-  measure();
-  window.addEventListener('load', measure);
+  // 푸터: 알약 50알이 한 번에 와르르 쏟아져 빈틈없이 쌓이고, 쌓인 뒤에는 마우스를 피해 비켜남
+  (function () {
+    var footer = document.getElementById('footer');
+    var box = document.getElementById('pills');
+    var W = 1920, FLOOR = 720;   // 푸터 크기 (바닥 = 720)
 
-  var SPEED = 60;                              // 초당 이동 거리(px, 1920 디자인 기준)
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var offset = 0, last = null, hovering = false, dragging = false, startX = 0, startOffset = 0;
+    // 알약 이미지 4종의 실제 윤곽선 (PNG 투명도 40% 이상 경계, 120점, 이미지 크기 대비 x,y 비율을 번갈아 나열)
+    // 이미지 번호: 1 구름, 2 스마일, 3 하트, 4 동그라미 — 이미지를 바꾸면 tools/contour.py 로 다시 추출
+    var SHAPES = {
+      1: [.818,.538,.822,.564,.824,.590,.823,.616,.821,.642,.816,.667,.810,.691,.801,.713,.792,.735,.780,.755,.767,.772,.754,.788,.738,.801,.723,.812,.706,.821,.688,.825,.671,.828,.654,.828,.637,.826,.621,.823,.606,.820,.593,.819,.581,.819,.570,.821,.560,.825,.549,.828,.539,.831,.528,.833,.518,.834,.508,.835,.497,.836,.487,.835,.477,.834,.466,.832,.456,.830,.446,.827,.436,.824,.425,.821,.413,.821,.401,.822,.387,.825,.371,.830,.354,.834,.337,.836,.319,.835,.302,.832,.285,.825,.268,.817,.253,.805,.238,.791,.225,.775,.213,.756,.202,.736,.192,.714,.184,.691,.179,.667,.175,.641,.172,.616,.172,.590,.174,.564,.178,.538,.184,.514,.191,.490,.200,.468,.210,.447,.222,.428,.235,.411,.249,.395,.264,.382,.279,.372,.295,.363,.310,.356,.321,.347,.328,.333,.332,.316,.338,.299,.343,.282,.349,.264,.357,.249,.365,.233,.374,.219,.384,.206,.395,.193,.406,.183,.418,.173,.431,.164,.443,.156,.456,.151,.470,.146,.484,.143,.497,.143,.511,.143,.525,.145,.538,.150,.552,.154,.565,.161,.577,.170,.589,.179,.601,.191,.611,.203,.622,.215,.631,.231,.639,.245,.647,.262,.654,.278,.659,.296,.664,.313,.669,.330,.674,.346,.686,.354,.703,.361,.720,.369,.734,.380,.750,.393,.763,.409,.775,.427,.787,.446,.796,.467,.806,.490,.813,.514],   // 구름
+      2: [.767,.502,.766,.523,.766,.544,.763,.565,.761,.586,.758,.607,.754,.627,.749,.647,.743,.667,.738,.686,.731,.705,.724,.723,.716,.741,.708,.758,.699,.775,.689,.790,.679,.805,.668,.820,.657,.832,.645,.845,.633,.856,.620,.866,.608,.875,.595,.885,.581,.892,.567,.898,.553,.903,.539,.907,.525,.911,.511,.912,.497,.913,.482,.912,.468,.912,.454,.908,.439,.905,.425,.900,.412,.893,.398,.886,.385,.877,.372,.868,.360,.858,.348,.846,.336,.833,.325,.820,.314,.806,.303,.792,.294,.775,.285,.759,.276,.742,.268,.724,.261,.705,.255,.687,.249,.667,.243,.648,.238,.628,.234,.607,.231,.586,.229,.565,.227,.544,.226,.523,.226,.502,.227,.480,.228,.459,.230,.438,.233,.418,.236,.397,.241,.377,.246,.357,.252,.338,.257,.319,.264,.301,.272,.283,.279,.265,.288,.248,.297,.232,.306,.216,.316,.201,.327,.187,.338,.174,.349,.160,.361,.148,.373,.138,.386,.128,.398,.118,.412,.111,.425,.104,.439,.097,.453,.093,.468,.089,.482,.086,.497,.085,.511,.086,.526,.087,.540,.091,.554,.095,.568,.101,.582,.107,.595,.116,.608,.125,.621,.134,.633,.146,.645,.159,.657,.171,.667,.185,.678,.200,.688,.214,.697,.230,.707,.247,.715,.263,.723,.281,.730,.300,.737,.318,.743,.337,.749,.356,.753,.377,.757,.397,.760,.418,.763,.438,.765,.459,.766,.480],   // 스마일
+      3: [.791,.461,.786,.484,.782,.506,.776,.528,.770,.548,.763,.568,.756,.587,.748,.606,.740,.624,.732,.641,.724,.658,.715,.674,.707,.690,.698,.705,.688,.719,.679,.735,.670,.749,.660,.763,.650,.777,.640,.791,.629,.804,.618,.817,.607,.831,.595,.845,.583,.857,.570,.870,.557,.883,.543,.894,.528,.905,.513,.912,.497,.914,.481,.911,.466,.904,.451,.893,.437,.883,.424,.870,.411,.857,.399,.845,.387,.832,.376,.818,.365,.805,.354,.791,.344,.777,.334,.763,.324,.749,.315,.735,.305,.720,.296,.705,.287,.690,.279,.674,.270,.658,.261,.642,.253,.624,.245,.607,.238,.588,.230,.569,.223,.549,.217,.528,.211,.506,.207,.484,.203,.461,.200,.438,.198,.414,.197,.390,.198,.366,.200,.342,.203,.318,.208,.295,.213,.272,.221,.250,.229,.229,.238,.209,.248,.190,.259,.172,.271,.156,.284,.142,.298,.130,.312,.119,.327,.111,.342,.104,.358,.099,.373,.098,.389,.097,.405,.100,.420,.106,.435,.113,.449,.123,.462,.133,.475,.146,.486,.156,.497,.162,.508,.159,.519,.152,.531,.139,.544,.128,.559,.117,.574,.107,.589,.101,.605,.097,.621,.097,.637,.099,.652,.103,.668,.109,.682,.118,.697,.128,.711,.140,.724,.155,.736,.171,.747,.189,.757,.208,.767,.228,.775,.249,.781,.271,.786,.295,.791,.318,.794,.342,.796,.366,.796,.390,.796,.414,.793,.438],   // 하트
+      4: [.754,.497,.755,.517,.753,.537,.751,.557,.748,.576,.743,.595,.737,.613,.731,.631,.723,.647,.715,.662,.706,.677,.697,.691,.687,.703,.677,.715,.667,.725,.656,.734,.647,.745,.636,.753,.625,.760,.614,.765,.603,.771,.593,.776,.582,.780,.571,.782,.560,.786,.550,.787,.539,.788,.529,.790,.518,.790,.508,.790,.498,.787,.488,.788,.478,.787,.468,.783,.457,.783,.447,.781,.438,.774,.427,.773,.418,.767,.408,.761,.398,.756,.389,.749,.378,.743,.369,.736,.359,.727,.350,.719,.341,.709,.330,.700,.322,.688,.312,.678,.303,.665,.294,.652,.286,.638,.277,.624,.269,.608,.262,.591,.256,.574,.250,.556,.245,.536,.242,.517,.239,.497,.238,.476,.238,.456,.239,.435,.243,.415,.248,.396,.253,.377,.260,.359,.268,.343,.276,.327,.286,.313,.295,.299,.306,.288,.316,.276,.328,.267,.338,.256,.349,.249,.361,.242,.372,.236,.383,.231,.394,.227,.405,.223,.416,.220,.426,.218,.437,.216,.447,.214,.458,.213,.468,.212,.478,.212,.488,.213,.498,.213,.508,.214,.518,.215,.527,.217,.537,.219,.547,.220,.557,.224,.567,.227,.577,.231,.587,.234,.597,.240,.607,.244,.617,.250,.627,.257,.638,.264,.648,.271,.659,.279,.669,.289,.680,.299,.689,.311,.699,.322,.708,.336,.717,.350,.725,.366,.733,.382,.738,.400,.744,.418,.748,.437,.751,.457,.753,.477]   // 동그라미
+    };
 
-  function wrap(v) { return ((v % period) + period) % period; }
-  function frame(t) {
-    if (last !== null && !hovering && !dragging && !reduceMotion) {
-      offset = wrap(offset + SPEED * Math.min(t - last, 50) / 1000);
+    // 피그마 푸터의 알약 22개 [가로 위치, 회전 후 너비, 회전 후 높이, 이미지 너비, 이미지 높이, 회전, 상하반전, 이미지 번호]
+    var FIGMA = [
+      [1317.05, 300.854, 245.305, 259.958, 173.305, -161.96, 1, 1], [630.52, 359.483, 293.108, 310.617, 207.078, -18.04, 0, 1],
+      [1607.89, 249.111, 210.53, 211.487, 140.991, 157.77, 1, 1],   [295.91, 237.383, 184.179, 211.487, 140.991, 12.75, 0, 1],
+      [-1.04, 215.04, 200.866, 178.998, 119.332, 35.33, 0, 1],      [1534.52, 149.482, 99.654, 149.482, 99.654, 180, 1, 2],
+      [1528.38, 203.618, 172.846, 172.545, 115.03, -157.23, 1, 2],  [328.27, 260.367, 237.833, 216.706, 144.471, -32.26, 0, 2],
+      [-14.27, 204.273, 186.593, 170.018, 113.346, -147.74, 1, 2],  [905.27, 255.733, 217.084, 216.706, 144.471, -157.23, 1, 2],
+      [1733.64, 187.365, 146.616, 165.982, 110.654, 13.61, 0, 3],   [471.71, 198.288, 191.427, 165.982, 110.654, -39.97, 0, 3],
+      [145.46, 276.542, 216.851, 244.648, 163.099, 13.83, 0, 3],    [1164.97, 257.028, 280.197, 233.164, 155.443, -57.17, 0, 3],
+      [866.23, 234.774, 204.1, 197.24, 131.493, 25.74, 0, 3],       [1796.42, 118.582, 126.044, 104.986, 69.991, 53.67, 1, 3],
+      [848.42, 118.582, 126.044, 104.986, 69.991, 53.67, 1, 3],     [1330.74, 258.263, 193.872, 235.488, 156.992, 170.45, 1, 4],
+      [1026.5, 240.498, 210.503, 201.646, 134.431, 26.61, 0, 4],    [73.19, 273.811, 225.204, 235.488, 156.992, 160.97, 1, 4],
+      [521.52, 218.479, 164.007, 199.213, 132.808, -170.45, 0, 4],  [1671.17, 172.831, 129.74, 157.59, 105.06, 9.55, 0, 4]
+    ];
+    var pills = FIGMA.map(function (d) {
+      return { cx: d[0] + d[1] / 2, bw: d[1], bh: d[2], iw: d[3], ih: d[4], rot: d[5], flip: d[6], img: d[7] };
+    });
+
+    // 매번 같은 배치가 나오도록 고정된 난수
+    var seed = 7;
+    function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    function shuffle(a) {
+      for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(rand() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; }
+      return a;
     }
-    last = t;
-    track.style.transform = 'translateX(' + (-offset) + 'px)';
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
+    function rotBox(w, h, deg) {   // 회전한 사각형의 바깥 상자 크기
+      var r = deg * Math.PI / 180, c = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r));
+      return [w * c + h * s, w * s + h * c];
+    }
 
-  slider.addEventListener('mouseenter', function () { hovering = true; });
-  slider.addEventListener('mouseleave', function () { hovering = false; });
-  slider.addEventListener('pointerdown', function (e) {
-    dragging = true; startX = e.clientX; startOffset = offset;
-    slider.classList.add('is-dragging');
-  });
-  window.addEventListener('pointermove', function (e) {
-    if (!dragging) return;
-    var s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s')) || 1;
-    offset = wrap(startOffset - (e.clientX - startX) / s);
-  });
-  window.addEventListener('pointerup', function () {
-    dragging = false; slider.classList.remove('is-dragging');
-  });
-  track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    // 총 50알: 구름 13 · 스마일 13 · 하트 12 · 동그라미 12  (피그마 22알 + 28알 추가)
+    // [이미지, 추가 개수, 최소 너비, 최대 너비] — 크기는 같은 종류 피그마 알약의 크기 범위 안에서
+    var ADD = [[1, 8, 157, 235], [2, 8, 149, 216], [3, 5, 105, 244], [4, 7, 157, 235]];
+    var extra = [];
+    ADD.forEach(function (a) { for (var n = 0; n < a[1]; n++) extra.push(a); });
+    shuffle(extra).forEach(function (a, i) {   // 종류가 한쪽에 몰리지 않게 섞은 뒤 가로로 고르게
+      var iw = a[2] + rand() * (a[3] - a[2]), ih = iw * 0.667, rot = rand() * 360 - 180, b = rotBox(iw, ih, rot);
+      pills.push({ cx: (i + 0.5) * (W / extra.length) + (rand() - 0.5) * 60, bw: b[0], bh: b[1], iw: iw, ih: ih,
+                   rot: rot, flip: rand() < 0.5 ? 1 : 0, img: a[0] });
+    });
+    shuffle(pills);   // 떨어지는(= 쌓이는) 순서
+
+    // ── 실제 윤곽선으로 빈틈없이 쌓기 ──
+    // 바닥의 높이 지도(surface: 6px 칸마다 지금까지 쌓인 가장 높은 표면 y)를 두고,
+    // 알약의 실제 윤곽(크기·회전·상하반전 적용)을 내려 아랫면이 표면에 처음 닿는 자리에 놓음.
+    // 좌우로 굴러 더 낮은 골짜기가 있으면 그쪽으로 들어가고, 반투명 유리 테두리만큼 살짝 겹쳐(OVERLAP) 맞닿아 보이게 함.
+    var COL = 6, OFF = 300, OVERLAP = 3, SINK = 14;
+    var surface = [];
+    for (var c = 0; c < Math.ceil((W + OFF * 2) / COL); c++) surface.push(FLOOR + SINK);   // 맨 아래 알약은 바닥에 살짝 묻힘
+    function colOf(x) { return Math.max(0, Math.min(surface.length - 1, Math.floor((x + OFF) / COL))); }
+
+    // 알약 중심 기준 윤곽 점들 (2px 간격으로 촘촘하게 보간)
+    function outline(p) {
+      var pts = SHAPES[p.img], rad = p.rot * Math.PI / 180, cs = Math.cos(rad), sn = Math.sin(rad);
+      var poly = [];
+      for (var i = 0; i < pts.length; i += 2) {
+        var x = (pts[i] - 0.5) * p.iw, y = (pts[i + 1] - 0.5) * p.ih;
+        if (p.flip) y = -y;                                   // CSS: rotate(r) scaleY(-1) → 뒤집은 뒤 회전
+        poly.push([x * cs - y * sn, x * sn + y * cs]);
+      }
+      var out = [];
+      for (var k = 0; k < poly.length; k++) {
+        var a = poly[k], b = poly[(k + 1) % poly.length];
+        var steps = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
+        for (var s = 0; s < steps; s++) out.push([a[0] + (b[0] - a[0]) * s / steps, a[1] + (b[1] - a[1]) * s / steps]);
+      }
+      return out;
+    }
+    function restY(cx, pts) {   // 이 가로 위치에 내려놓았을 때 중심 y (아랫면이 표면에 닿는 위치)
+      var y = Infinity;
+      for (var i = 0; i < pts.length; i++) y = Math.min(y, surface[colOf(cx + pts[i][0])] - pts[i][1]);
+      return y + OVERLAP;
+    }
+    pills.forEach(function (p) {
+      var pts = outline(p), maxY = -Infinity;
+      for (var i = 0; i < pts.length; i++) maxY = Math.max(maxY, pts[i][1]);
+      var best = null;
+      for (var dx = -140; dx <= 140; dx += 10) {      // 좌우로 굴러 가장 낮은 자리 찾기
+        var cx = Math.min(W + p.bw * 0.2, Math.max(-p.bw * 0.2, p.cx + dx));
+        var y = restY(cx, pts);
+        if (!best || y > best.y + 3 || (Math.abs(y - best.y) <= 3 && Math.abs(dx) < Math.abs(best.dx))) best = { cx: cx, y: y, dx: dx };
+      }
+      p.cx = best.cx; p.cy = best.y;
+      p.onFloor = p.cy + maxY >= FLOOR;               // 바닥에 바로 닿은 알약은 더 크게 튐
+      for (i = 0; i < pts.length; i++) {              // 이 알약의 윤곽으로 표면을 높임
+        var col = colOf(p.cx + pts[i][0]);
+        surface[col] = Math.min(surface[col], p.cy + pts[i][1]);
+      }
+      p.left = p.cx - p.bw / 2;
+      p.top = p.cy - p.bh / 2;
+    });
+
+    // 요소 생성 (떨어지는 순서대로 쌓여서 나중 알약이 위에 보임)
+    pills.forEach(function (p) {
+      var el = document.createElement('div');
+      el.className = 'rot pill';
+      el.style.cssText = 'left:' + p.left.toFixed(2) + 'px;top:' + p.top.toFixed(2) + 'px;width:' + p.bw.toFixed(2) + 'px;height:' + p.bh.toFixed(2) + 'px';
+      var img = document.createElement('img');
+      img.src = 'images/v2/pill-' + p.img + '.webp';
+      img.alt = '';
+      img.style.cssText = 'width:' + p.iw.toFixed(2) + 'px;height:' + p.ih.toFixed(2) + 'px;transform:rotate(' + p.rot.toFixed(2) + 'deg)' + (p.flip ? ' scaleY(-1)' : '');
+      el.appendChild(img);
+      box.appendChild(el);
+      p.el = el;
+    });
+
+    // ── 한 번에 와르르 + 크게 한 번, 작게 한 번 튕김 ──
+    // 50알이 거의 동시에 출발해 0.45초 안에 쌓이는 순서대로 닿도록, 낙하 시간을 거꾸로 계산해 출발 시간을 정함
+    function drop() {
+      box.classList.add('is-on');
+      var GRAVITY = 'cubic-bezier(.55, 0, 1, .45)', RISE = 'cubic-bezier(0, .55, .45, 1)';
+      var end = 0;
+      pills.forEach(function (p, i) {
+        var dist = p.top + p.bh + 60 + rand() * 260;         // 섹션 위쪽 밖, 서로 다른 높이에서 출발
+        var fall = 420 * Math.sqrt(dist / 600);              // 높을수록 오래 떨어짐 (중력)
+        var land = 650 + i * 9;                              // 바닥에 닿는 시각(ms)
+        var delay = Math.max(0, land - fall);
+        var big = Math.max(28, Math.min(70, dist * 0.08)) * (p.onFloor ? 1 : 0.55);   // 크게 한 번
+        var small = big * 0.22;                                                        // 작게 한 번 들썩
+        var up1 = 220, down1 = 220, up2 = 110, down2 = 110;
+        var total = fall + up1 + down1 + up2 + down2;
+        var o1 = fall / total, o2 = (fall + up1) / total, o3 = (fall + up1 + down1) / total, o4 = (fall + up1 + down1 + up2) / total;
+        var spin = (i % 2 ? 1 : -1) * (25 + (i * 7) % 30);   // 떨어지며 돌다가 자리 잡음
+        p.el.animate([
+          { transform: 'translateY(' + (-dist) + 'px) rotate(' + spin + 'deg)', easing: GRAVITY },
+          { transform: 'translateY(0px) rotate(0deg)', offset: o1, easing: RISE },
+          { transform: 'translateY(' + (-big) + 'px) rotate(' + (-spin * 0.12) + 'deg)', offset: o2, easing: GRAVITY },
+          { transform: 'translateY(0px) rotate(0deg)', offset: o3, easing: RISE },
+          { transform: 'translateY(' + (-small) + 'px) rotate(' + (spin * 0.03) + 'deg)', offset: o4, easing: GRAVITY },
+          { transform: 'translateY(0px) rotate(0deg)' }
+        ], { delay: delay, duration: total, fill: 'both' });
+        end = Math.max(end, delay + total);
+      });
+      setTimeout(enableAvoid, end);   // 다 쌓인 뒤부터 마우스 반응
+    }
+
+    // ── 쌓인 뒤: 마우스를 피해 비켜남 ──
+    // 마우스에서 RADIUS 안에 있는 알약이 반대 방향으로 밀려나고(가까울수록 많이), 마우스가 멀어지면 제자리로 돌아옴
+    // (떨어지는 애니메이션이 transform을 쓰므로, 여기서는 별도 속성인 translate·rotate로 더함)
+    var RADIUS = 230, PUSH = 90, TILT = 12;   // 반경(px), 최대 밀림(px), 최대 기울기(deg)
+    var mx = null, my = null, running = false;
+    function enableAvoid() {
+      pills.forEach(function (p) { p.x = 0; p.y = 0; p.r = 0; });
+      window.addEventListener('pointermove', onPointer, { passive: true });
+      document.documentElement.addEventListener('pointerleave', function () { mx = null; start(); });
+    }
+    function onPointer(e) {
+      var r = footer.getBoundingClientRect();
+      var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (inside) {   // 화면 좌표 → 1920×720 디자인 좌표
+        mx = (e.clientX - r.left) / r.width * W;
+        my = (e.clientY - r.top) / r.height * FLOOR;
+      } else { mx = null; }
+      start();
+    }
+    function start() { if (!running) { running = true; requestAnimationFrame(tick); } }
+    function tick() {
+      var moving = false;
+      pills.forEach(function (p) {
+        var tx = 0, ty = 0, tr = 0;
+        if (mx !== null) {
+          var dx = p.cx - mx, dy = p.cy - my, d = Math.sqrt(dx * dx + dy * dy) || 1;
+          if (d < RADIUS) {
+            var f = 1 - d / RADIUS;
+            f = f * f * (3 - 2 * f);                         // 가장자리는 부드럽게, 가까울수록 강하게
+            tx = dx / d * PUSH * f;
+            ty = Math.min(dy / d * PUSH * f, 12);            // 바닥 아래로는 거의 밀리지 않음
+            tr = (dx / d) * TILT * f;
+          }
+        }
+        var ease = (tx || ty) ? 0.2 : 0.08;                  // 피할 땐 재빠르게, 돌아올 땐 천천히
+        p.x += (tx - p.x) * ease;
+        p.y += (ty - p.y) * ease;
+        p.r += (tr - p.r) * ease;
+        if (Math.abs(tx - p.x) > 0.05 || Math.abs(ty - p.y) > 0.05 || Math.abs(tr - p.r) > 0.01) moving = true;
+        p.el.style.translate = p.x.toFixed(2) + 'px ' + p.y.toFixed(2) + 'px';
+        p.el.style.rotate = p.r.toFixed(2) + 'deg';
+      });
+      if (moving) requestAnimationFrame(tick); else running = false;
+    }
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) { box.classList.add('is-on'); return; }
+
+    // 푸터가 35% 이상 보이면 한 번만 시작
+    // (페이지 전체에 CSS zoom을 쓰고 있어 IntersectionObserver가 반응하지 않으므로 스크롤 위치로 직접 확인)
+    var ticking = false;
+    function check() {
+      ticking = false;
+      var r = footer.getBoundingClientRect();
+      var visible = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+      if (visible > r.height * 0.35) {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        drop();
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  })();
+
+  // 첫 화면에서 아래로 스크롤하면 프로필 정보 섹션으로 한 번에 이동
+  (function () {
+    var about = document.getElementById('about');
+    var root = document.documentElement;
+    var moving = false, touchY = null;
+    function onHome() {
+      return !root.classList.contains('is-intro') && about.getBoundingClientRect().top > 5;
+    }
+    function goAbout(e) {
+      if (!onHome()) return;
+      if (e) e.preventDefault();
+      if (moving) return;
+      moving = true;
+      about.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(function () { moving = false; }, 900);
+    }
+    window.addEventListener('wheel', function (e) { if (e.deltaY > 0) goAbout(e); }, { passive: false });
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) goAbout(e);
+    });
+    window.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      if (touchY !== null && touchY - e.touches[0].clientY > 30) { touchY = null; goAbout(e); }
+    }, { passive: false });
+  })();
+
+  // 인트로: 개인 프로필 인트로 영상 재생 → 끝나면(또는 SKIP) 레이스 장면으로 내려가 종이가 펼쳐지고 첫 화면(#home)으로 이어짐
+  (function () {
+    var intro = document.getElementById('intro');
+    var root = document.documentElement;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var video = document.getElementById('i-video');
+    var timer = null, safety = null, done = false, sceneBStarted = false;
+    var END_B = 7500;   // 영상이 끝난 뒤 레이스 장면 연출 길이(ms)
+
+    function finish() {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      clearTimeout(safety);
+      video.pause();
+      intro.classList.add('is-done');
+      root.classList.remove('is-intro');
+      setTimeout(function () { intro.remove(); }, 900);
+      document.removeEventListener('keydown', onKey);
+    }
+    // 키보드: 영상 중에는 SKIP과 같게(영상만 건너뜀), 레이스 장면에서는 인트로를 끝냄
+    function onKey(e) {
+      if (e.key !== 'Escape' && e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      if (sceneBStarted) finish(); else skipVideo();
+    }
+    // SKIP: 영상만 건너뛰고 레이스 장면(종이 → 클립 → Portfolio → 알약 포장)으로 바로 이어짐
+    function skipVideo() {
+      if (done || sceneBStarted) return;
+      video.pause();
+      toSceneB();
+    }
+
+    // 주소에 #about 등이 있거나 움직임 줄이기 설정이면 인트로 생략
+    if (reduceMotion || location.hash) { finish(); intro.remove(); return; }
+
+    document.getElementById('skip').addEventListener('click', skipVideo);
+    document.addEventListener('keydown', onKey);
+
+    // 영상은 재생할 만큼 받아 두고, 레이스 장면 이미지는 미리 디코딩 (최대 6초 대기)
+    var imgs = Array.prototype.slice.call(intro.querySelectorAll('img'));
+    var imagesReady = Promise.all(imgs.map(function (img) {
+      return img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+    }));
+    var videoReady = new Promise(function (resolve) {
+      if (video.readyState >= 4) return resolve();
+      video.addEventListener('canplaythrough', resolve, { once: true });
+      video.addEventListener('error', resolve, { once: true });
+    });
+    var waited = new Promise(function (r) { setTimeout(r, 6000); });
+
+    Promise.race([Promise.all([imagesReady, videoReady]), waited]).then(function () {
+      if (!done && !sceneBStarted) startVideo();
+    });
+
+    function startVideo() {
+      video.muted = true;   // 브라우저 자동 재생 정책: 소리 없이 재생
+      video.addEventListener('ended', toSceneB);
+      video.addEventListener('error', toSceneB);
+      var p = video.play();
+      if (p && p.catch) p.catch(toSceneB);                                    // 자동 재생이 막히면 바로 다음 장면
+      safety = setTimeout(toSceneB, ((video.duration || 8) + 6) * 1000);       // 영상이 멈춰 버려도 진행되도록
+    }
+
+    function toSceneB() {
+      if (done || sceneBStarted) return;
+      sceneBStarted = true;
+      clearTimeout(safety);
+      runSceneB();
+      timer = setTimeout(finish, END_B);
+    }
+
+    function $(id) { return document.getElementById(id); }
+
+    // 한 요소의 첫 애니메이션은 시작 전 상태까지 유지(both), 이후 애니메이션은 끝난 상태만 유지(forwards)
+    function play(el, keyframes, start, duration, easing) {
+      var first = !el.dataset.played;
+      el.dataset.played = '1';
+      el.animate(keyframes, { delay: start, duration: duration, easing: easing || 'ease-in-out', fill: first ? 'both' : 'forwards' });
+    }
+
+    var OUT = 'cubic-bezier(.22, 1, .36, 1)';      // 부드럽게 멈춤
+    var INOUT = 'cubic-bezier(.65, 0, .35, 1)';    // 매끄럽게 출발·정지
+    var SOFT = 'cubic-bezier(.3, 1.1, .55, 1)';    // 착! 하고 아주 살짝만 튕김
+
+    // Portfolio 글자 경계(이미지 너비 대비 비율): 시작, P, o, r, t, f, o, l, i, o+꼬리
+    var LETTERS = [.05, .31, .39, .44, .54, .62, .70, .74, .78, 1];
+    function writeTitle(img, start, duration) {
+      var n = LETTERS.length - 1, frames = [];
+      function cut(v) { return 'inset(0 ' + (100 - v * 100).toFixed(1) + '% 0 0)'; }
+      for (var i = 0; i < n; i++) {
+        frames.push({ offset: i / n, clipPath: cut(LETTERS[i]), easing: 'ease-in-out' });   // 한 글자 쓰기
+        frames.push({ offset: (i + .8) / n, clipPath: cut(LETTERS[i + 1]), easing: 'linear' }); // 잠깐 펜을 뗌
+      }
+      frames.push({ offset: 1, clipPath: cut(1) });
+      play(img, frames, start, duration, 'linear');
+    }
+
+    // 영상이 끝난 시점을 0으로 하는 레이스 장면 타임라인
+    function runSceneB() {
+      var sceneA = $('i-sceneA'), sceneB = $('i-sceneB'),
+          p9 = $('i-p9'), p10 = $('i-p10'), paper = $('i-paper'), clip = $('i-clip'),
+          title = $('i-title').querySelector('img'), pill1 = $('i-pill1'), pill2 = $('i-pill2');
+
+      // 1. 카메라가 아래 장면(레이스)으로 내려감 — 영상용 SKIP은 함께 사라짐
+      play($('skip'), [{ opacity: 1, visibility: 'visible' }, { opacity: 0, visibility: 'hidden' }], 0, 400, 'ease-out');
+      play(sceneA, [{ transform: 'translateY(0px)' }, { transform: 'translateY(-1080px)' }], 0, 1500, INOUT);
+      play(sceneB, [{ transform: 'translateY(1080px)' }, { transform: 'translateY(0px)' }], 0, 1500, INOUT);
+
+      // 2. 레이스 위 접힌 종이가 가운데에서 착·착·착 펼쳐짐 (과한 튕김 없이)
+      play(p9, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'scale(1)' }], 1600, 400, OUT);
+      play(p10, [{ opacity: 0, transform: 'scaleX(.5)' }, { opacity: 1, offset: .15 }, { opacity: 1, transform: 'scaleX(1)' }], 2250, 420, SOFT);
+      play(p9, [{ opacity: 1 }, { opacity: 0 }], 2250, 140, 'linear');
+      play(paper, [{ opacity: 0, transform: 'scaleY(.5)' }, { opacity: 1, offset: .15 }, { opacity: 1, transform: 'scaleY(1)' }], 2800, 460, SOFT);
+      play(p10, [{ opacity: 1 }, { opacity: 0 }], 2800, 140, 'linear');
+
+      // 3. 클립이 내려와 종이를 집고(종이가 살짝 눌림), Portfolio가 왼쪽부터 한 글자씩 써짐
+      play(clip, [
+        { opacity: 0, transform: 'translateY(-160px)' }, { opacity: 1, offset: .35 },
+        { transform: 'translateY(5px)', offset: .75 }, { opacity: 1, transform: 'translateY(0px)' }
+      ], 3400, 600, 'ease-out');
+      play(paper, [{ transform: 'translateY(0px)' }, { transform: 'translateY(4px)' }, { transform: 'translateY(0px)' }], 3800, 300);
+      writeTitle(title, 4100, 1900);
+
+      // 4. 포장된 알약이 피그마 위치에 순서대로 등장
+      play(pill1, [{ opacity: 0, transform: 'translate(0px, 40px) scale(.97)' }, { opacity: 1, transform: 'translate(0px, 0px) scale(1)' }], 6100, 700, OUT);
+      play(pill2, [{ opacity: 0, transform: 'translate(0px, 40px) scale(.97)' }, { opacity: 1, transform: 'translate(0px, 0px) scale(1)' }], 6500, 700, OUT);
+    }
+  })();
 </script>
 </body>
 </html>
