@@ -188,8 +188,8 @@
   .lace-about .lace-inner { width: 1082.063px; height: 101.542px; }
   .lace-about img { left: -36.5%; width: 136.5%; }
 
-  .profile { left: 183px; top: 215px; width: 406px; display: flex; flex-direction: column; gap: 47px; }
-  .photo { width: 100%; height: 465px; background: var(--photo-blue); }
+  .profile { left: 183px; top: 315px; width: 406px; display: flex; flex-direction: column; gap: 47px; }
+  .photo { width: 100%; height: 522px; object-fit: cover; background: var(--photo-blue); }
   .id-card { width: 350px; display: flex; flex-direction: column; gap: 30px; font-weight: 600; }
   .id-name { display: flex; align-items: flex-end; gap: 10px; white-space: nowrap; }
   .id-name strong { font-weight: 600; font-size: 48px; line-height: normal; }
@@ -198,7 +198,7 @@
   .id-info li { height: 16px; display: flex; align-items: center; }
 
   .intro-copy {
-    left: 661.81px; top: 270px; transform: translateY(-50%);
+    left: 183px; top: 197px; transform: translateY(-50%);
     font-size: 40px; line-height: 1.4; font-weight: 600; letter-spacing: -0.8px;
     white-space: nowrap;
   }
@@ -213,26 +213,32 @@
   .timeline .what { display: flex; align-items: flex-end; gap: 7px; }
   .timeline .what b { font-weight: 700; font-size: 17px; }
   .timeline .what small { font-size: 15px; color: var(--sub); }
-  .timeline .what.stack { flex-direction: column; align-items: flex-start; }
+  .timeline .meta { display: flex; align-items: center; gap: 7px; }   /* 연도 옆에 장소가 붙는 항목 */
+  .timeline .meta small { font-size: 15px; color: var(--sub); }
   .timeline .what.cols { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 11px; row-gap: 7.35px; align-items: end; }
 
-  .education { left: 661.81px; top: 372px; width: 553.35px; display: flex; flex-direction: column; gap: 21px; }
-  .education .timeline { gap: 10.5px; }
+  /* 오른쪽 정보 영역: (EDUCATION + CERTIFICATION) → EXPERIENCES → SKILLS */
+  .info { left: 702.75px; top: 319px; width: 949px; display: flex; flex-direction: column; gap: 67px; }
+  .info-row { display: flex; align-items: flex-start; }
+
+  .education { width: 553.35px; display: flex; flex-direction: column; gap: 21px; }
+  .education .timeline { gap: 12px; }
+  .education .timeline li { gap: 6px; }
   .education .what { gap: 10px; }
 
-  .skills { left: 661.81px; top: 564px; width: 247px; display: flex; flex-direction: column; gap: 15px; }
-  .skill-list { display: flex; flex-direction: column; gap: 8px; }
+  .skills { display: flex; flex-direction: column; gap: 15px; }
+  .skill-list { width: 757px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .skill-list li { display: grid; grid-template-columns: 151px auto; align-items: center; height: 21px; }
   .skill-name { font-weight: 700; font-size: 17px; letter-spacing: -1.26px; white-space: nowrap; }
   .level { display: flex; gap: 4px; }
   .level i { width: 15px; height: 15px; border-radius: 3px; border: 1px solid var(--white); }
   .level i.on { background: var(--white); }
 
-  .certification { left: 661.81px; top: 875px; width: 177px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
+  .certification { width: 177px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
   .certification li { font-weight: 600; line-height: normal; }
 
-  .experiences { left: 1324.49px; top: 314px; width: 358px; display: flex; flex-direction: column; gap: 16px; }
-  .experiences .timeline { gap: 16px; }
+  .experiences { width: 949px; display: flex; flex-direction: column; gap: 16px; }
+  .experiences .timeline { display: grid; grid-template-columns: repeat(3, max-content); gap: 16px; align-items: start; }
 
   /* ───────── 3. Projects ───────── */
   .section-head { display: flex; flex-direction: column; gap: 10px; color: var(--white); font-family: var(--font-pre); }
@@ -345,7 +351,7 @@
     <img class="bg" src="images/v2/bg-metal.webp" alt="">
 
     <div class="abs profile">
-      <div class="photo" role="img" aria-label="프로필 사진"></div>
+      <img class="photo" src="images/v2/profile-photo.webp" alt="이지희 프로필 사진">
       <div class="id-card">
         <div class="id-name"><strong>이지희</strong><span>LEE JIHEE</span></div>
         <ul class="id-info">
@@ -357,51 +363,55 @@
 
     <p class="abs intro-copy">정돈된 구조에 몽환적인 비주얼을 더해,<strong>감각적인 브랜드 경험을 설계합니다</strong></p>
 
-    <div class="abs education">
-      <h3 class="block-title">EDUCATION</h3>
-      <ul class="timeline">
-        <li><time>2020.02</time><span class="what"><b>목포대학교 미술학과 졸업</b><small>미술학전공, 문화컨텐츠창작 복수전공</small></span></li>
-        <li><time>2026.12</time><span class="what"><b>AI기반 UIUX 웹디자인&amp; 웹퍼블리셔 양성과정 수료</b><small>고용노동부 직업훈련</small></span></li>
-      </ul>
-    </div>
+    <div class="abs info">
+      <div class="info-row">
+        <div class="education">
+          <h3 class="block-title">EDUCATION</h3>
+          <ul class="timeline">
+            <li><time>2020.02</time><span class="what"><b>목포대학교 미술학과 졸업</b><small>미술학전공, 문화컨텐츠창작 복수전공</small></span></li>
+            <li><time>2026.12</time><span class="what"><b>AI기반 UIUX 웹디자인&amp; 웹퍼블리셔 양성과정 수료</b><small>고용노동부 직업훈련</small></span></li>
+          </ul>
+        </div>
 
-    <div class="abs skills">
-      <h3 class="block-title">SKILLS</h3>
-      <ul class="skill-list">
-        <li><span class="skill-name">Adobe Photoshop</span><span class="level" data-level="3"></span></li>
-        <li><span class="skill-name">Adobe Illustrator</span><span class="level" data-level="3"></span></li>
-        <li><span class="skill-name">Figma</span><span class="level" data-level="4"></span></li>
-        <li><span class="skill-name">Notion</span><span class="level" data-level="4"></span></li>
-        <li><span class="skill-name">Html5, Css3</span><span class="level" data-level="3"></span></li>
-        <li><span class="skill-name">vibe coding</span><span class="level" data-level="3"></span></li>
-        <li><span class="skill-name">AI</span><span class="level" data-level="4"></span></li>
-        <li><span class="skill-name">google flow</span><span class="level" data-level="3"></span></li>
-        <li><span class="skill-name">Claude code</span><span class="level" data-level="4"></span></li>
-      </ul>
-    </div>
+        <div class="certification">
+          <h3 class="block-title">CERTIFICATION</h3>
+          <ul>
+            <li>ACP(포토샵, 일러스트)</li>
+            <li>컴퓨터그래픽스 기능사 필기</li>
+            <li>웹디자인개발 기능사 필기</li>
+          </ul>
+        </div>
+      </div>
 
-    <div class="abs certification">
-      <h3 class="block-title">CERTIFICATION</h3>
-      <ul>
-        <li>ACP(포토샵, 일러스트)</li>
-        <li>컴퓨터그래픽스 기능사 필기</li>
-        <li>웹디자인개발 기능사 필기</li>
-      </ul>
-    </div>
-
-    <div class="abs experiences">
+      <div class="experiences">
       <h3 class="block-title">EXPERIENCES</h3>
       <ul class="timeline">
-        <li><time>2025.06</time><span class="what"><b>LAYER SOUND 전시</b><small>압구정 빈칸</small></span></li>
-        <li><time>2025.04</time><span class="what"><b>어쩌다가 드로잉잉 season4 전시</b><small>압구정 빈칸</small></span></li>
-        <li><time>2024.12</time><span class="what stack"><b>pixpills 쇼룸 2024 애뉴얼 아트북 artist navigator</b><small>더 현대 서울’oop happening #house papty’</small></span></li>
-        <li><time>2024.12</time><span class="what"><b>겨울밤 슈톨렌 전시</b><small>압구정 빈칸</small></span></li>
+        <li><span class="meta"><time>2025.06</time><small>압구정 빈칸</small></span><span class="what"><b>LAYER SOUND 전시</b></span></li>
+        <li><span class="meta"><time>2025.04</time><small>압구정 빈칸</small></span><span class="what"><b>어쩌다가 드로잉잉 season4 전시</b></span></li>
+        <li><span class="meta"><time>2024.12</time><small>더 현대 서울’oop happening #house papty’</small></span><span class="what"><b>pixpills 쇼룸 2024 애뉴얼 아트북 artist navigator</b></span></li>
+        <li><span class="meta"><time>2024.12</time><small>압구정 빈칸</small></span><span class="what"><b>겨울밤 슈톨렌 전시</b></span></li>
         <li><time>2024.11</time><span class="what"><b>POFOMANCE 전시</b><small>압구정 빈칸</small></span></li>
         <li><time>2024.09 -2024.10</time><span class="what"><b>일렁일러닷R 전시</b><small>압구정 빈칸</small></span></li>
         <li><time>2020.08 - 2020. 12</time><span class="what"><b>미정리 유물관리보조원</b><small>목포대학교 박물관</small></span></li>
         <li><time>2019.06 - 2020.01</time><span class="what"><b>평화-소통의 헤르츠 전시</b><small>목포 노적봉미술관</small></span></li>
         <li><time>2016.04 - 2019.12</time><span class="what cols"><b>사진 동아리 포커스 정기 전시</b><small>연간 1회</small><b>미술대학 정기 전시</b><small>연간 4회</small></span></li>
       </ul>
+      </div>
+
+      <div class="skills">
+        <h3 class="block-title">SKILLS</h3>
+        <ul class="skill-list">
+          <li><span class="skill-name">Adobe Photoshop</span><span class="level" data-level="3"></span></li>
+          <li><span class="skill-name">Adobe Illustrator</span><span class="level" data-level="3"></span></li>
+          <li><span class="skill-name">Figma</span><span class="level" data-level="4"></span></li>
+          <li><span class="skill-name">Notion</span><span class="level" data-level="4"></span></li>
+          <li><span class="skill-name">Html5, Css3</span><span class="level" data-level="3"></span></li>
+          <li><span class="skill-name">vibe coding</span><span class="level" data-level="3"></span></li>
+          <li><span class="skill-name">AI</span><span class="level" data-level="4"></span></li>
+          <li><span class="skill-name">google flow</span><span class="level" data-level="3"></span></li>
+          <li><span class="skill-name">Claude code</span><span class="level" data-level="4"></span></li>
+        </ul>
+      </div>
     </div>
 
     <div class="abs lace-v lace-about">
