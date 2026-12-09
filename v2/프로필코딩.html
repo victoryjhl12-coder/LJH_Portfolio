@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>이지희 Portfolio</title>
 
-<!-- Fonts: SUIT / Pretendard / Playfair -->
+<!-- Fonts: SUIT / Pretendard / Playfair / Playball(푸터 2026) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair:opsz,wght@5..1200,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,700;1,5..1200,600&family=Playball&display=swap">
 
 <style>
   :root {
@@ -80,7 +80,22 @@
   .scene-b { transform: translateY(1080px); }
   /* 레이어는 처음엔 숨겨 두고, JS 타임라인(Web Animations)이 차례로 움직임 */
   .intro .ly { opacity: 0; }
-  .intro .home-title img { clip-path: inset(0 100% 0 0); }   /* Portfolio 글자: 한 글자씩 써지듯 등장 */
+  /* Portfolio 글자: 경계가 부드러운 마스크가 글씨 기울기(105deg)를 따라 왼쪽→오른쪽으로 쓸며 써짐 */
+  @property --wipe  { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+  @property --shine { syntax: '<percentage>'; inherits: false; initial-value: -20%; }
+  .intro .home-title img {
+    -webkit-mask-image: linear-gradient(105deg, #000 calc(var(--wipe) - 14%), transparent var(--wipe));
+            mask-image: linear-gradient(105deg, #000 calc(var(--wipe) - 14%), transparent var(--wipe));
+  }
+  /* 다 써진 뒤 홀로그램 빛줄기가 한 번 훑고 지나감: 밝게 처리한 같은 글자 이미지를 좁은 띠 마스크로만 보여 줌 */
+  .intro .home-title .title-shine {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%) rotate(7deg);
+    opacity: 0;
+    filter: invert(1) sepia(1) saturate(3) hue-rotate(170deg) brightness(1.05);   /* 검은 글자 → 옅은 하늘빛(알약 홀로그램 톤) */
+    -webkit-mask-image: linear-gradient(105deg, transparent calc(var(--shine) - 9%), #000 var(--shine), transparent calc(var(--shine) + 9%));
+            mask-image: linear-gradient(105deg, transparent calc(var(--shine) - 9%), #000 var(--shine), transparent calc(var(--shine) + 9%));
+  }
   .intro .f10-paper, .intro .home-paper { transform-origin: 50% 50%; }   /* 종이는 가운데에서 펼쳐짐 */
   .intro-video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; display: block; pointer-events: none; }
   .f9-paper { left: 665px; top: 260px; width: 589.383px; height: 557.065px; }
@@ -184,12 +199,12 @@
   /* ───────── 2. 프로필 정보 ───────── */
   #about { color: var(--white); font-family: var(--font-suit); }
 
-  .lace-about { left: 1826.25px; top: -0.5px; width: 104.265px; height: 1082.316px; }
+  .lace-about { left: 1827px; top: 0; width: 104.265px; height: 1082.316px; }
   .lace-about .lace-inner { width: 1082.063px; height: 101.542px; }
   .lace-about img { left: -36.5%; width: 136.5%; }
 
-  .profile { left: 183px; top: 315px; width: 406px; display: flex; flex-direction: column; gap: 47px; }
-  .photo { width: 100%; height: 522px; object-fit: cover; background: var(--photo-blue); }
+  .profile { left: 183px; top: 315px; width: 406px; display: flex; flex-direction: column; gap: 40px; }
+  .photo { width: 400px; height: 514px; object-fit: cover; background: var(--photo-blue); }
   .id-card { width: 350px; display: flex; flex-direction: column; gap: 30px; font-weight: 600; }
   .id-name { display: flex; align-items: flex-end; gap: 10px; white-space: nowrap; }
   .id-name strong { font-weight: 600; font-size: 48px; line-height: normal; }
@@ -218,7 +233,7 @@
   .timeline .what.cols { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 11px; row-gap: 7.35px; align-items: end; }
 
   /* 오른쪽 정보 영역: (EDUCATION + CERTIFICATION) → EXPERIENCES → SKILLS */
-  .info { left: 702.75px; top: 319px; width: 949px; display: flex; flex-direction: column; gap: 67px; }
+  .info { left: 702.94px; top: 319px; width: 949px; display: flex; flex-direction: column; gap: 67px; }
   .info-row { display: flex; align-items: flex-start; }
 
   .education { width: 553.35px; display: flex; flex-direction: column; gap: 21px; }
@@ -226,16 +241,18 @@
   .education .timeline li { gap: 6px; }
   .education .what { gap: 10px; }
 
-  .skills { display: flex; flex-direction: column; gap: 15px; }
-  .skill-list { width: 757px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .skill-list li { display: grid; grid-template-columns: 151px auto; align-items: center; height: 21px; }
-  .skill-name { font-weight: 700; font-size: 17px; letter-spacing: -1.26px; white-space: nowrap; }
-  .level { display: flex; gap: 4px; }
-  .level i { width: 15px; height: 15px; border-radius: 3px; border: 1px solid var(--white); }
-  .level i.on { background: var(--white); }
+  /* SKILLS: 사용 프로그램 아이콘 (Ps · Ai · HTML5 · CSS3 · Figma · Notion · ChatGPT · Claude · Gemini) */
+  .skills { display: flex; flex-direction: column; gap: 20.6px; margin-top: -2px; }   /* 제목 y 833.4, 아이콘 줄 y 874 (피그마) — 브라우저의 글줄 높이가 2px 커서 보정 */
+  .skill-icons { display: flex; align-items: center; gap: 8px; }
+  .skill-icons li { position: relative; width: 50px; height: 50px; flex: none; }
+  .skill-icons img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .skill-icons li.sm { width: 45px; height: 45px; }   /* 피그마 아이콘은 45px */
+  .skill-icons li.crop { width: 49px; overflow: hidden; }   /* HTML5 아이콘은 49×50 프레임에 살짝 잘려 들어감 */
+  .skill-icons li.crop img { left: -0.16%; top: -0.57%; width: 100.64%; height: 100%; }
 
-  .certification { width: 177px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
-  .certification li { font-weight: 600; line-height: normal; }
+  .certification { width: 177px; display: flex; flex-direction: column; gap: 21px; font-size: 16px; }   /* 제목 ↔ 목록 21px (EDUCATION과 동일) */
+  .certification ul { display: flex; flex-direction: column; gap: 12px; }
+  .certification li { font-weight: 600; line-height: normal; white-space: nowrap; }
 
   .experiences { width: 949px; display: flex; flex-direction: column; gap: 16px; }
   .experiences .timeline { display: grid; grid-template-columns: repeat(3, max-content); gap: 16px; align-items: start; }
@@ -290,10 +307,17 @@
   .art span   { font-weight: 400; font-size: 14px; color: var(--caption-sub); }
 
   /* ───────── 5. Footer ───────── */
-  .footer { height: 720px; }
-  .footer .bg { top: -361px; }
-  .pills { position: absolute; inset: 0; visibility: hidden; }   /* 푸터가 보일 때 떨어지기 시작 */
+  .footer { height: 950px; }
+  .footer .bg { top: -131px; transform: scale(-1, -1); }   /* 1081px 배경을 아래쪽에 맞춤 (950 - 1081), 피그마 프레임처럼 상하·좌우 반전 */
+  /* 가운데 레이스 도일리 + 2026 Portfolio 문구 (피그마 v3 푸터) */
+  .footer-doily { position: absolute; left: 682px; top: 200px; width: 556px; height: 550px; object-fit: fill; pointer-events: none; }   /* 피그마처럼 프레임에 맞춰 늘림 */
+  .footer-title { position: absolute; left: 829px; top: 404px; width: 266px; color: #000; line-height: normal; pointer-events: none; }
+  .footer-title .year { display: block; margin-bottom: -10px; font-family: 'Playball', cursive; font-size: 64px; text-align: center; }
+  .footer-title .word { display: block; font-family: var(--font-serif); font-style: italic; font-weight: 600; font-size: 70px; font-variation-settings: "opsz" 12, "wdth" 100; }
+  .footer.is-pending .footer-doily, .footer.is-pending .footer-title { visibility: hidden; }   /* 푸터가 보일 때 등장 */
+  .pills { position: absolute; inset: 0; visibility: hidden; }   /* 푸터가 보일 때 가운데에서 퍼지기 시작 */
   .pills.is-on { visibility: visible; }
+  .footer-doily { z-index: 2; } .pill { z-index: 3; } .footer-title { z-index: 4; }   /* 퍼질 때 알약은 잠시 z-index 1(도일리 뒤)에서 출발 */
   .pill { will-change: transform, translate, rotate; }   /* 알약마다 별도 레이어 → 마우스에 반응해 움직일 때 다시 그리지 않음 */
   .pill img { object-fit: cover; }
 
@@ -321,7 +345,7 @@
       <div class="rot ly f10-paper"  id="i-p10"><img src="images/v2/intro-10-paper.webp" alt=""></div>
       <div class="rot ly home-paper" id="i-paper"><img src="images/v2/home-paper.webp" alt=""></div>
       <div class="rot ly home-clip"  id="i-clip"><img src="images/v2/home-clip.webp" alt=""></div>
-      <div class="rot home-title"    id="i-title"><img src="images/v2/home-title.webp" alt=""></div>
+      <div class="rot home-title"    id="i-title"><img src="images/v2/home-title.webp" alt=""><img class="title-shine" id="i-shine" src="images/v2/home-title.webp" alt="" aria-hidden="true"></div>
       <div class="rot ly home-pill1" id="i-pill1"><img src="images/v2/home-pill1.webp" alt=""></div>
       <div class="rot ly home-pill2" id="i-pill2"><img src="images/v2/home-pill2.webp" alt=""></div>
     </div>
@@ -394,22 +418,22 @@
         <li><time>2024.09 -2024.10</time><span class="what"><b>일렁일러닷R 전시</b><small>압구정 빈칸</small></span></li>
         <li><time>2020.08 - 2020. 12</time><span class="what"><b>미정리 유물관리보조원</b><small>목포대학교 박물관</small></span></li>
         <li><time>2019.06 - 2020.01</time><span class="what"><b>평화-소통의 헤르츠 전시</b><small>목포 노적봉미술관</small></span></li>
-        <li><time>2016.04 - 2019.12</time><span class="what cols"><b>사진 동아리 포커스 정기 전시</b><small>연간 1회</small><b>미술대학 정기 전시</b><small>연간 4회</small></span></li>
+        <li><time>2016.04 - 2019.12</time><span class="what cols"><b>사진 동아리 포커스 정기 전시</b><small>연간 1회</small><b>미술대학&nbsp; 정기 전시</b><small>연간 4회</small></span></li>
       </ul>
       </div>
 
       <div class="skills">
         <h3 class="block-title">SKILLS</h3>
-        <ul class="skill-list">
-          <li><span class="skill-name">Adobe Photoshop</span><span class="level" data-level="3"></span></li>
-          <li><span class="skill-name">Adobe Illustrator</span><span class="level" data-level="3"></span></li>
-          <li><span class="skill-name">Figma</span><span class="level" data-level="4"></span></li>
-          <li><span class="skill-name">Notion</span><span class="level" data-level="4"></span></li>
-          <li><span class="skill-name">Html5, Css3</span><span class="level" data-level="3"></span></li>
-          <li><span class="skill-name">vibe coding</span><span class="level" data-level="3"></span></li>
-          <li><span class="skill-name">AI</span><span class="level" data-level="4"></span></li>
-          <li><span class="skill-name">google flow</span><span class="level" data-level="3"></span></li>
-          <li><span class="skill-name">Claude code</span><span class="level" data-level="4"></span></li>
+        <ul class="skill-icons">
+          <li><img src="images/v2/skill-photoshop.webp" alt="Adobe Photoshop"></li>
+          <li><img src="images/v2/skill-illustrator.webp" alt="Adobe Illustrator"></li>
+          <li class="crop"><img src="images/v2/skill-html5.webp" alt="HTML5"></li>
+          <li><img src="images/v2/skill-css3.webp" alt="CSS3"></li>
+          <li class="sm"><img src="images/v2/skill-figma.webp" alt="Figma"></li>
+          <li><img src="images/v2/skill-notion.webp" alt="Notion"></li>
+          <li><img src="images/v2/skill-chatgpt.webp" alt="ChatGPT"></li>
+          <li><img src="images/v2/skill-claude.webp" alt="Claude"></li>
+          <li><img src="images/v2/skill-gemini.webp" alt="Gemini"></li>
         </ul>
       </div>
     </div>
@@ -492,10 +516,12 @@
     </div>
   </section>
 
-  <!-- 5. Footer: 알약이 한 알씩 떨어져 바닥에 쌓임 (스크립트에서 생성) -->
+  <!-- 5. Footer: 도일리 앞, 섹션 가운데에서 알약이 바깥으로 퍼져 피그마 배치로 완성 (알약은 스크립트에서 생성) -->
   <footer class="screen footer" id="footer">
     <img class="bg flip-y" src="images/v2/bg-footer.webp" alt="">
+    <img class="footer-doily" src="images/v2/footer-doily.webp" alt="">
     <div class="pills" id="pills" aria-hidden="true"></div>
+    <p class="footer-title"><span class="year">2026</span><span class="word">Portfolio</span></p>
   </footer>
 
 </div>
@@ -508,16 +534,6 @@
   fit();
   window.addEventListener('resize', fit);
 
-  // 스킬 레벨 칸 (5칸 중 data-level 만큼 채움)
-  document.querySelectorAll('.level').forEach(function (el) {
-    var n = +el.dataset.level;
-    el.setAttribute('aria-label', '5단계 중 ' + n);
-    for (var i = 0; i < 5; i++) {
-      var box = document.createElement('i');
-      if (i < n) box.className = 'on';
-      el.appendChild(box);
-    }
-  });
 
   // 구름 알약 클릭 → 상단바 열기/닫기
   document.querySelectorAll('.topbar').forEach(function (bar) {
@@ -529,114 +545,40 @@
     });
   });
 
-  // 푸터: 알약 50알이 한 번에 와르르 쏟아져 빈틈없이 쌓이고, 쌓인 뒤에는 마우스를 피해 비켜남
+  // 푸터: 도일리 뒤 가운데에 모인 알약 22알이 떨어져 나와 바깥으로 퍼져 피그마 v3 배치로 멈추고, 다 퍼진 뒤에는 커서가 움직이는 방향으로 밀려남
   (function () {
     var footer = document.getElementById('footer');
     var box = document.getElementById('pills');
-    var W = 1920, FLOOR = 720;   // 푸터 크기 (바닥 = 720)
+    var doily = footer.querySelector('.footer-doily'), title = footer.querySelector('.footer-title');
+    var W = 1920, H = 950, CX = W / 2, CY = H / 2;   // 푸터 크기와 가운데(퍼지기 시작점)
 
-    // 알약 이미지 4종의 실제 윤곽선 (PNG 투명도 40% 이상 경계, 120점, 이미지 크기 대비 x,y 비율을 번갈아 나열)
-    // 이미지 번호: 1 구름, 2 스마일, 3 하트, 4 동그라미 — 이미지를 바꾸면 tools/contour.py 로 다시 추출
-    var SHAPES = {
-      1: [.818,.538,.822,.564,.824,.590,.823,.616,.821,.642,.816,.667,.810,.691,.801,.713,.792,.735,.780,.755,.767,.772,.754,.788,.738,.801,.723,.812,.706,.821,.688,.825,.671,.828,.654,.828,.637,.826,.621,.823,.606,.820,.593,.819,.581,.819,.570,.821,.560,.825,.549,.828,.539,.831,.528,.833,.518,.834,.508,.835,.497,.836,.487,.835,.477,.834,.466,.832,.456,.830,.446,.827,.436,.824,.425,.821,.413,.821,.401,.822,.387,.825,.371,.830,.354,.834,.337,.836,.319,.835,.302,.832,.285,.825,.268,.817,.253,.805,.238,.791,.225,.775,.213,.756,.202,.736,.192,.714,.184,.691,.179,.667,.175,.641,.172,.616,.172,.590,.174,.564,.178,.538,.184,.514,.191,.490,.200,.468,.210,.447,.222,.428,.235,.411,.249,.395,.264,.382,.279,.372,.295,.363,.310,.356,.321,.347,.328,.333,.332,.316,.338,.299,.343,.282,.349,.264,.357,.249,.365,.233,.374,.219,.384,.206,.395,.193,.406,.183,.418,.173,.431,.164,.443,.156,.456,.151,.470,.146,.484,.143,.497,.143,.511,.143,.525,.145,.538,.150,.552,.154,.565,.161,.577,.170,.589,.179,.601,.191,.611,.203,.622,.215,.631,.231,.639,.245,.647,.262,.654,.278,.659,.296,.664,.313,.669,.330,.674,.346,.686,.354,.703,.361,.720,.369,.734,.380,.750,.393,.763,.409,.775,.427,.787,.446,.796,.467,.806,.490,.813,.514],   // 구름
-      2: [.767,.502,.766,.523,.766,.544,.763,.565,.761,.586,.758,.607,.754,.627,.749,.647,.743,.667,.738,.686,.731,.705,.724,.723,.716,.741,.708,.758,.699,.775,.689,.790,.679,.805,.668,.820,.657,.832,.645,.845,.633,.856,.620,.866,.608,.875,.595,.885,.581,.892,.567,.898,.553,.903,.539,.907,.525,.911,.511,.912,.497,.913,.482,.912,.468,.912,.454,.908,.439,.905,.425,.900,.412,.893,.398,.886,.385,.877,.372,.868,.360,.858,.348,.846,.336,.833,.325,.820,.314,.806,.303,.792,.294,.775,.285,.759,.276,.742,.268,.724,.261,.705,.255,.687,.249,.667,.243,.648,.238,.628,.234,.607,.231,.586,.229,.565,.227,.544,.226,.523,.226,.502,.227,.480,.228,.459,.230,.438,.233,.418,.236,.397,.241,.377,.246,.357,.252,.338,.257,.319,.264,.301,.272,.283,.279,.265,.288,.248,.297,.232,.306,.216,.316,.201,.327,.187,.338,.174,.349,.160,.361,.148,.373,.138,.386,.128,.398,.118,.412,.111,.425,.104,.439,.097,.453,.093,.468,.089,.482,.086,.497,.085,.511,.086,.526,.087,.540,.091,.554,.095,.568,.101,.582,.107,.595,.116,.608,.125,.621,.134,.633,.146,.645,.159,.657,.171,.667,.185,.678,.200,.688,.214,.697,.230,.707,.247,.715,.263,.723,.281,.730,.300,.737,.318,.743,.337,.749,.356,.753,.377,.757,.397,.760,.418,.763,.438,.765,.459,.766,.480],   // 스마일
-      3: [.791,.461,.786,.484,.782,.506,.776,.528,.770,.548,.763,.568,.756,.587,.748,.606,.740,.624,.732,.641,.724,.658,.715,.674,.707,.690,.698,.705,.688,.719,.679,.735,.670,.749,.660,.763,.650,.777,.640,.791,.629,.804,.618,.817,.607,.831,.595,.845,.583,.857,.570,.870,.557,.883,.543,.894,.528,.905,.513,.912,.497,.914,.481,.911,.466,.904,.451,.893,.437,.883,.424,.870,.411,.857,.399,.845,.387,.832,.376,.818,.365,.805,.354,.791,.344,.777,.334,.763,.324,.749,.315,.735,.305,.720,.296,.705,.287,.690,.279,.674,.270,.658,.261,.642,.253,.624,.245,.607,.238,.588,.230,.569,.223,.549,.217,.528,.211,.506,.207,.484,.203,.461,.200,.438,.198,.414,.197,.390,.198,.366,.200,.342,.203,.318,.208,.295,.213,.272,.221,.250,.229,.229,.238,.209,.248,.190,.259,.172,.271,.156,.284,.142,.298,.130,.312,.119,.327,.111,.342,.104,.358,.099,.373,.098,.389,.097,.405,.100,.420,.106,.435,.113,.449,.123,.462,.133,.475,.146,.486,.156,.497,.162,.508,.159,.519,.152,.531,.139,.544,.128,.559,.117,.574,.107,.589,.101,.605,.097,.621,.097,.637,.099,.652,.103,.668,.109,.682,.118,.697,.128,.711,.140,.724,.155,.736,.171,.747,.189,.757,.208,.767,.228,.775,.249,.781,.271,.786,.295,.791,.318,.794,.342,.796,.366,.796,.390,.796,.414,.793,.438],   // 하트
-      4: [.754,.497,.755,.517,.753,.537,.751,.557,.748,.576,.743,.595,.737,.613,.731,.631,.723,.647,.715,.662,.706,.677,.697,.691,.687,.703,.677,.715,.667,.725,.656,.734,.647,.745,.636,.753,.625,.760,.614,.765,.603,.771,.593,.776,.582,.780,.571,.782,.560,.786,.550,.787,.539,.788,.529,.790,.518,.790,.508,.790,.498,.787,.488,.788,.478,.787,.468,.783,.457,.783,.447,.781,.438,.774,.427,.773,.418,.767,.408,.761,.398,.756,.389,.749,.378,.743,.369,.736,.359,.727,.350,.719,.341,.709,.330,.700,.322,.688,.312,.678,.303,.665,.294,.652,.286,.638,.277,.624,.269,.608,.262,.591,.256,.574,.250,.556,.245,.536,.242,.517,.239,.497,.238,.476,.238,.456,.239,.435,.243,.415,.248,.396,.253,.377,.260,.359,.268,.343,.276,.327,.286,.313,.295,.299,.306,.288,.316,.276,.328,.267,.338,.256,.349,.249,.361,.242,.372,.236,.383,.231,.394,.227,.405,.223,.416,.220,.426,.218,.437,.216,.447,.214,.458,.213,.468,.212,.478,.212,.488,.213,.498,.213,.508,.214,.518,.215,.527,.217,.537,.219,.547,.220,.557,.224,.567,.227,.577,.231,.587,.234,.597,.240,.607,.244,.617,.250,.627,.257,.638,.264,.648,.271,.659,.279,.669,.289,.680,.299,.689,.311,.699,.322,.708,.336,.717,.350,.725,.366,.733,.382,.738,.400,.744,.418,.748,.437,.751,.457,.753,.477]   // 동그라미
-    };
-
-    // 피그마 푸터의 알약 22개 [가로 위치, 회전 후 너비, 회전 후 높이, 이미지 너비, 이미지 높이, 회전, 상하반전, 이미지 번호]
+    // 피그마 v3 푸터의 알약 22개 (피그마 레이어 순서)
+    // [left, top, 회전 후 너비, 회전 후 높이, 이미지 너비, 이미지 높이, 회전, 상하반전, 이미지 번호(1 구름 · 2 스마일 · 3 하트 · 4 동그라미)]
     var FIGMA = [
-      [1317.05, 300.854, 245.305, 259.958, 173.305, -161.96, 1, 1], [630.52, 359.483, 293.108, 310.617, 207.078, -18.04, 0, 1],
-      [1607.89, 249.111, 210.53, 211.487, 140.991, 157.77, 1, 1],   [295.91, 237.383, 184.179, 211.487, 140.991, 12.75, 0, 1],
-      [-1.04, 215.04, 200.866, 178.998, 119.332, 35.33, 0, 1],      [1534.52, 149.482, 99.654, 149.482, 99.654, 180, 1, 2],
-      [1528.38, 203.618, 172.846, 172.545, 115.03, -157.23, 1, 2],  [328.27, 260.367, 237.833, 216.706, 144.471, -32.26, 0, 2],
-      [-14.27, 204.273, 186.593, 170.018, 113.346, -147.74, 1, 2],  [905.27, 255.733, 217.084, 216.706, 144.471, -157.23, 1, 2],
-      [1733.64, 187.365, 146.616, 165.982, 110.654, 13.61, 0, 3],   [471.71, 198.288, 191.427, 165.982, 110.654, -39.97, 0, 3],
-      [145.46, 276.542, 216.851, 244.648, 163.099, 13.83, 0, 3],    [1164.97, 257.028, 280.197, 233.164, 155.443, -57.17, 0, 3],
-      [866.23, 234.774, 204.1, 197.24, 131.493, 25.74, 0, 3],       [1796.42, 118.582, 126.044, 104.986, 69.991, 53.67, 1, 3],
-      [848.42, 118.582, 126.044, 104.986, 69.991, 53.67, 1, 3],     [1330.74, 258.263, 193.872, 235.488, 156.992, 170.45, 1, 4],
-      [1026.5, 240.498, 210.503, 201.646, 134.431, 26.61, 0, 4],    [73.19, 273.811, 225.204, 235.488, 156.992, 160.97, 1, 4],
-      [521.52, 218.479, 164.007, 199.213, 132.808, -170.45, 0, 4],  [1671.17, 172.831, 129.74, 157.59, 105.06, 9.55, 0, 4]
+      [1288.15, 328,    300.854, 245.305, 259.958, 173.305, -161.96, 1, 1], [505.52, 141,    359.483, 293.108, 310.617, 207.078, -18.04, 0, 1],
+      [295.91,  400.74, 237.383, 184.179, 211.487, 140.991, 12.75,   0, 1], [386.96, 66,     215.04,  200.866, 178.998, 119.332, 35.33,  0, 1],
+      [1125.52, 692,    149.482, 99.654,  149.482, 99.654,  180,     1, 2], [1238.38, 141,   203.618, 172.846, 172.545, 115.03,  -157.23, 1, 2],
+      [328.27,  516.92, 260.367, 237.833, 216.706, 144.471, -32.26,  0, 2], [301.09, 280.48, 137.545, 125.641, 114.481, 76.32,   -147.74, 1, 2],
+      [704.27,  57,     255.733, 217.084, 216.706, 144.471, -157.23, 1, 2], [1032.64, 19,    187.365, 146.616, 165.982, 110.654, 13.61,  0, 3],
+      [478.71,  510,    198.288, 191.427, 165.982, 110.654, -39.97,  0, 3], [533.46, 487,    276.542, 216.851, 244.648, 163.099, 13.83,  0, 3],
+      [1033.23, 244,    234.774, 204.1,   197.24,  131.493, 25.74,   0, 3], [443.42, 275,    118.582, 126.044, 104.986, 69.991,  53.67,  1, 3],
+      [529.42,  725,    118.582, 126.044, 104.986, 69.991,  53.67,   1, 3], [1330.74, 558,   258.263, 193.872, 235.488, 156.992, 170.45, 1, 4],
+      [1256.5,  725,    240.498, 210.503, 201.646, 134.431, 26.61,   0, 4], [73.19,  362,    273.811, 225.204, 235.488, 156.992, 160.97, 1, 4],
+      [719.52,  692,    218.479, 164.007, 199.213, 132.808, -170.45, 0, 4], [1460.17, 262,   172.831, 129.74,  157.59,  105.06,  9.55,   0, 4],
+      [1256.97, 522,    257.028, 280.197, 233.164, 155.443, -57.17,  0, 3], [1141.62, 68.34, 253.649, 227.845, 211.487, 140.991, 150,    1, 1]
     ];
+    // 피그마 푸터 프레임은 좌우 반전되어 있고 위 값은 반전 전 좌표 → 가로 위치와 알약 모양을 좌우로 뒤집어 화면과 똑같이 맞춤
     var pills = FIGMA.map(function (d) {
-      return { cx: d[0] + d[1] / 2, bw: d[1], bh: d[2], iw: d[3], ih: d[4], rot: d[5], flip: d[6], img: d[7] };
+      return { left: W - d[0] - d[2], top: d[1], bw: d[2], bh: d[3], iw: d[4], ih: d[5], rot: d[6], flip: d[7], img: d[8], mirror: 1 };
     });
 
-    // 매번 같은 배치가 나오도록 고정된 난수
+    // 매번 같은 타이밍이 나오도록 고정된 난수
     var seed = 7;
     function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-    function shuffle(a) {
-      for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(rand() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; }
-      return a;
-    }
-    function rotBox(w, h, deg) {   // 회전한 사각형의 바깥 상자 크기
-      var r = deg * Math.PI / 180, c = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r));
-      return [w * c + h * s, w * s + h * c];
-    }
 
-    // 총 50알: 구름 13 · 스마일 13 · 하트 12 · 동그라미 12  (피그마 22알 + 28알 추가)
-    // [이미지, 추가 개수, 최소 너비, 최대 너비] — 크기는 같은 종류 피그마 알약의 크기 범위 안에서
-    var ADD = [[1, 8, 157, 235], [2, 8, 149, 216], [3, 5, 105, 244], [4, 7, 157, 235]];
-    var extra = [];
-    ADD.forEach(function (a) { for (var n = 0; n < a[1]; n++) extra.push(a); });
-    shuffle(extra).forEach(function (a, i) {   // 종류가 한쪽에 몰리지 않게 섞은 뒤 가로로 고르게
-      var iw = a[2] + rand() * (a[3] - a[2]), ih = iw * 0.667, rot = rand() * 360 - 180, b = rotBox(iw, ih, rot);
-      pills.push({ cx: (i + 0.5) * (W / extra.length) + (rand() - 0.5) * 60, bw: b[0], bh: b[1], iw: iw, ih: ih,
-                   rot: rot, flip: rand() < 0.5 ? 1 : 0, img: a[0] });
-    });
-    shuffle(pills);   // 떨어지는(= 쌓이는) 순서
+    pills.forEach(function (p) { p.cx = p.left + p.bw / 2; p.cy = p.top + p.bh / 2; });   // 알약 중심 (퍼짐·마우스 반응 기준)
 
-    // ── 실제 윤곽선으로 빈틈없이 쌓기 ──
-    // 바닥의 높이 지도(surface: 6px 칸마다 지금까지 쌓인 가장 높은 표면 y)를 두고,
-    // 알약의 실제 윤곽(크기·회전·상하반전 적용)을 내려 아랫면이 표면에 처음 닿는 자리에 놓음.
-    // 좌우로 굴러 더 낮은 골짜기가 있으면 그쪽으로 들어가고, 반투명 유리 테두리만큼 살짝 겹쳐(OVERLAP) 맞닿아 보이게 함.
-    var COL = 6, OFF = 300, OVERLAP = 3, SINK = 14;
-    var surface = [];
-    for (var c = 0; c < Math.ceil((W + OFF * 2) / COL); c++) surface.push(FLOOR + SINK);   // 맨 아래 알약은 바닥에 살짝 묻힘
-    function colOf(x) { return Math.max(0, Math.min(surface.length - 1, Math.floor((x + OFF) / COL))); }
-
-    // 알약 중심 기준 윤곽 점들 (2px 간격으로 촘촘하게 보간)
-    function outline(p) {
-      var pts = SHAPES[p.img], rad = p.rot * Math.PI / 180, cs = Math.cos(rad), sn = Math.sin(rad);
-      var poly = [];
-      for (var i = 0; i < pts.length; i += 2) {
-        var x = (pts[i] - 0.5) * p.iw, y = (pts[i + 1] - 0.5) * p.ih;
-        if (p.flip) y = -y;                                   // CSS: rotate(r) scaleY(-1) → 뒤집은 뒤 회전
-        poly.push([x * cs - y * sn, x * sn + y * cs]);
-      }
-      var out = [];
-      for (var k = 0; k < poly.length; k++) {
-        var a = poly[k], b = poly[(k + 1) % poly.length];
-        var steps = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
-        for (var s = 0; s < steps; s++) out.push([a[0] + (b[0] - a[0]) * s / steps, a[1] + (b[1] - a[1]) * s / steps]);
-      }
-      return out;
-    }
-    function restY(cx, pts) {   // 이 가로 위치에 내려놓았을 때 중심 y (아랫면이 표면에 닿는 위치)
-      var y = Infinity;
-      for (var i = 0; i < pts.length; i++) y = Math.min(y, surface[colOf(cx + pts[i][0])] - pts[i][1]);
-      return y + OVERLAP;
-    }
-    pills.forEach(function (p) {
-      var pts = outline(p), maxY = -Infinity;
-      for (var i = 0; i < pts.length; i++) maxY = Math.max(maxY, pts[i][1]);
-      var best = null;
-      for (var dx = -140; dx <= 140; dx += 10) {      // 좌우로 굴러 가장 낮은 자리 찾기
-        var cx = Math.min(W + p.bw * 0.2, Math.max(-p.bw * 0.2, p.cx + dx));
-        var y = restY(cx, pts);
-        if (!best || y > best.y + 3 || (Math.abs(y - best.y) <= 3 && Math.abs(dx) < Math.abs(best.dx))) best = { cx: cx, y: y, dx: dx };
-      }
-      p.cx = best.cx; p.cy = best.y;
-      p.onFloor = p.cy + maxY >= FLOOR;               // 바닥에 바로 닿은 알약은 더 크게 튐
-      for (i = 0; i < pts.length; i++) {              // 이 알약의 윤곽으로 표면을 높임
-        var col = colOf(p.cx + pts[i][0]);
-        surface[col] = Math.min(surface[col], p.cy + pts[i][1]);
-      }
-      p.left = p.cx - p.bw / 2;
-      p.top = p.cy - p.bh / 2;
-    });
-
-    // 요소 생성 (떨어지는 순서대로 쌓여서 나중 알약이 위에 보임)
+    // 요소 생성 (피그마 레이어 순서대로)
     pills.forEach(function (p) {
       var el = document.createElement('div');
       el.className = 'rot pill';
@@ -644,101 +586,116 @@
       var img = document.createElement('img');
       img.src = 'images/v2/pill-' + p.img + '.webp';
       img.alt = '';
-      img.style.cssText = 'width:' + p.iw.toFixed(2) + 'px;height:' + p.ih.toFixed(2) + 'px;transform:rotate(' + p.rot.toFixed(2) + 'deg)' + (p.flip ? ' scaleY(-1)' : '');
+      img.style.cssText = 'width:' + p.iw.toFixed(2) + 'px;height:' + p.ih.toFixed(2) + 'px;transform:' + (p.mirror ? 'scaleX(-1) ' : '') + 'rotate(' + p.rot.toFixed(2) + 'deg)' + (p.flip ? ' scaleY(-1)' : '');
       el.appendChild(img);
       box.appendChild(el);
       p.el = el;
     });
 
-    // ── 한 번에 와르르 + 크게 한 번, 작게 한 번 튕김 ──
-    // 50알이 거의 동시에 출발해 0.45초 안에 쌓이는 순서대로 닿도록, 낙하 시간을 거꾸로 계산해 출발 시간을 정함
-    function drop() {
-      box.classList.add('is-on');
-      var GRAVITY = 'cubic-bezier(.55, 0, 1, .45)', RISE = 'cubic-bezier(0, .55, .45, 1)';
-      var end = 0;
+    // ── 도일리(0.6초) → 문구(0.4초) → 알약 순서로 등장 ──
+    // 알약 무리가 도일리 뒤 가운데에 실제 크기로 모여 있다가, 거의 동시에 떨어져 나와 바깥으로 흩어지고 피그마 자리에 튕김 없이 멈춤
+    // 각 알약은 최종 방향을 유지한 채 피그마 거리의 START 지점에서 출발 → 도일리 가장자리를 벗어나는 순간 도일리 앞으로 나옴
+    var PILL_START = 1000;           // 알약 시작 시점(문구가 다 나온 뒤, ms)
+    var START = .15, SPREAD = 150;   // 출발 위치(피그마 거리의 15%), 출발 시각 차이(최대 ms)
+    var DOILY_EDGE = 270;            // 도일리 가장자리 반지름 — 알약 중심이 이보다 멀어지면 도일리 앞으로
+    function easeOut(t) { return 1 - Math.pow(1 - t, 4); }   // 처음엔 빠르게, 끝에서 부드럽게 감속
+    function burst() {
+      footer.classList.remove('is-pending');
+      doily.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 600, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' });
+      title.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 600, duration: 400, easing: 'ease-out', fill: 'both' });
+      var far = Math.hypot(CX, CY);
       pills.forEach(function (p, i) {
-        var dist = p.top + p.bh + 60 + rand() * 260;         // 섹션 위쪽 밖, 서로 다른 높이에서 출발
-        var fall = 420 * Math.sqrt(dist / 600);              // 높을수록 오래 떨어짐 (중력)
-        var land = 650 + i * 9;                              // 바닥에 닿는 시각(ms)
-        var delay = Math.max(0, land - fall);
-        var big = Math.max(28, Math.min(70, dist * 0.08)) * (p.onFloor ? 1 : 0.55);   // 크게 한 번
-        var small = big * 0.22;                                                        // 작게 한 번 들썩
-        var up1 = 220, down1 = 220, up2 = 110, down2 = 110;
-        var total = fall + up1 + down1 + up2 + down2;
-        var o1 = fall / total, o2 = (fall + up1) / total, o3 = (fall + up1 + down1) / total, o4 = (fall + up1 + down1 + up2) / total;
-        var spin = (i % 2 ? 1 : -1) * (25 + (i * 7) % 30);   // 떨어지며 돌다가 자리 잡음
-        p.el.animate([
-          { transform: 'translateY(' + (-dist) + 'px) rotate(' + spin + 'deg)', easing: GRAVITY },
-          { transform: 'translateY(0px) rotate(0deg)', offset: o1, easing: RISE },
-          { transform: 'translateY(' + (-big) + 'px) rotate(' + (-spin * 0.12) + 'deg)', offset: o2, easing: GRAVITY },
-          { transform: 'translateY(0px) rotate(0deg)', offset: o3, easing: RISE },
-          { transform: 'translateY(' + (-small) + 'px) rotate(' + (spin * 0.03) + 'deg)', offset: o4, easing: GRAVITY },
-          { transform: 'translateY(0px) rotate(0deg)' }
-        ], { delay: delay, duration: total, fill: 'both' });
-        end = Math.max(end, delay + total);
+        p.dist = Math.hypot(p.cx - CX, p.cy - CY);
+        p.delay = rand() * SPREAD;
+        p.dur = 1200 + p.dist / far * 400;                 // 멀리 가는 알약은 조금 더 오래
+        p.spin = (i % 2 ? 1 : -1) * (8 + rand() * 12);     // 날아가며 원래 각도로 돌아오는 양(±20°)
+        p.s0 = .85 + rand() * .1;                          // 출발 크기
+        p.front = false;
+        p.el.style.zIndex = 1;                             // 출발할 땐 도일리 뒤
       });
-      setTimeout(enableAvoid, end);   // 다 쌓인 뒤부터 마우스 반응
+      setTimeout(function () { box.classList.add('is-on'); requestAnimationFrame(fly); }, PILL_START);
+    }
+    var flyStart = null;
+    function fly(now) {
+      if (flyStart === null) flyStart = now;
+      var done = true;
+      pills.forEach(function (p) {
+        var t = Math.min(1, Math.max(0, (now - flyStart - p.delay) / p.dur)), e = easeOut(t), k = 1 - e;
+        if (t < 1) done = false;
+        var ox = (CX - p.cx) * (1 - START) * k, oy = (CY - p.cy) * (1 - START) * k;   // 최종 자리 기준 남은 거리
+        if (!p.front && p.dist * (1 - (1 - START) * k) >= Math.min(p.dist - 8, DOILY_EDGE)) { p.front = true; p.el.style.zIndex = ''; }
+        p.el.style.transform = t < 1
+          ? 'translate(' + ox.toFixed(1) + 'px, ' + oy.toFixed(1) + 'px) rotate(' + (p.spin * k).toFixed(2) + 'deg) scale(' + (p.s0 + (1 - p.s0) * e).toFixed(3) + ')'
+          : '';
+      });
+      if (done) enablePush(); else requestAnimationFrame(fly);   // 다 퍼진 뒤부터 마우스 반응
     }
 
-    // ── 쌓인 뒤: 마우스를 피해 비켜남 ──
-    // 마우스에서 RADIUS 안에 있는 알약이 반대 방향으로 밀려나고(가까울수록 많이), 마우스가 멀어지면 제자리로 돌아옴
-    // (떨어지는 애니메이션이 transform을 쓰므로, 여기서는 별도 속성인 translate·rotate로 더함)
-    var RADIUS = 230, PUSH = 90, TILT = 12;   // 반경(px), 최대 밀림(px), 최대 기울기(deg)
-    var mx = null, my = null, running = false;
-    function enableAvoid() {
-      pills.forEach(function (p) { p.x = 0; p.y = 0; p.r = 0; });
+    // ── 다 퍼진 뒤: 커서가 움직이는 방향으로 밀려남 ──
+    // 커서가 지나간 자리에서 RADIUS 안의 알약이 커서 이동 방향으로 밀리고(빠르게 스칠수록, 가까울수록 많이), 이동 방향으로 살짝 기울어짐
+    // 밀린 알약은 스프링처럼 피그마 자리로 돌아옴 — 커서가 멈춰 있으면 밀지 않음
+    // (transform과 별도 속성인 translate·rotate로 움직임)
+    var RADIUS = 160;                       // 커서 영향 반경(px)
+    var FORCE = .45, MAX_V = 40;            // 커서 이동량 → 알약 속도 비율, 알약 최대 속도(px/프레임)
+    var SPRING = .045, DAMP = .82;          // 제자리로 당기는 힘, 감쇠(1에 가까울수록 오래 출렁임)
+    var TILT = .6, MAX_TILT = 14;           // 가로 속도 → 기울기(deg) 비율, 최대 기울기
+    var px = null, py = null, mdx = 0, mdy = 0, running = false;
+    function enablePush() {
+      pills.forEach(function (p) { p.x = 0; p.y = 0; p.vx = 0; p.vy = 0; p.r = 0; });
       window.addEventListener('pointermove', onPointer, { passive: true });
-      document.documentElement.addEventListener('pointerleave', function () { mx = null; start(); });
+      document.documentElement.addEventListener('pointerleave', function () { px = null; });
     }
     function onPointer(e) {
       var r = footer.getBoundingClientRect();
-      var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-      if (inside) {   // 화면 좌표 → 1920×720 디자인 좌표
-        mx = (e.clientX - r.left) / r.width * W;
-        my = (e.clientY - r.top) / r.height * FLOOR;
-      } else { mx = null; }
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { px = null; return; }
+      var x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;   // 화면 좌표 → 1920×950 디자인 좌표
+      if (px !== null) { mdx += x - px; mdy += y - py; }    // 다음 프레임까지 커서 이동량 누적
+      px = x; py = y;
       start();
     }
     function start() { if (!running) { running = true; requestAnimationFrame(tick); } }
     function tick() {
-      var moving = false;
+      var moving = false, speed = Math.hypot(mdx, mdy);
       pills.forEach(function (p) {
-        var tx = 0, ty = 0, tr = 0;
-        if (mx !== null) {
-          var dx = p.cx - mx, dy = p.cy - my, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        if (px !== null && speed > 0) {
+          var d = Math.hypot(p.cx + p.x - px, p.cy + p.y - py);
           if (d < RADIUS) {
             var f = 1 - d / RADIUS;
-            f = f * f * (3 - 2 * f);                         // 가장자리는 부드럽게, 가까울수록 강하게
-            tx = dx / d * PUSH * f;
-            ty = Math.min(dy / d * PUSH * f, 12);            // 바닥 아래로는 거의 밀리지 않음
-            tr = (dx / d) * TILT * f;
+            f = f * f * (3 - 2 * f);                          // 가장자리는 부드럽게, 가까울수록 강하게
+            p.vx += mdx * FORCE * f;
+            p.vy += mdy * FORCE * f;
+            var v = Math.hypot(p.vx, p.vy);
+            if (v > MAX_V) { p.vx *= MAX_V / v; p.vy *= MAX_V / v; }
           }
         }
-        var ease = (tx || ty) ? 0.2 : 0.08;                  // 피할 땐 재빠르게, 돌아올 땐 천천히
-        p.x += (tx - p.x) * ease;
-        p.y += (ty - p.y) * ease;
-        p.r += (tr - p.r) * ease;
-        if (Math.abs(tx - p.x) > 0.05 || Math.abs(ty - p.y) > 0.05 || Math.abs(tr - p.r) > 0.01) moving = true;
+        p.vx = (p.vx - p.x * SPRING) * DAMP;                 // 스프링으로 제자리 복귀
+        p.vy = (p.vy - p.y * SPRING) * DAMP;
+        p.x += p.vx; p.y += p.vy;
+        var tr = Math.max(-MAX_TILT, Math.min(MAX_TILT, p.vx * TILT));
+        p.r += (tr - p.r) * .2;
+        if (Math.abs(p.x) > .05 || Math.abs(p.y) > .05 || Math.abs(p.vx) > .05 || Math.abs(p.vy) > .05 || Math.abs(p.r) > .02) moving = true;
         p.el.style.translate = p.x.toFixed(2) + 'px ' + p.y.toFixed(2) + 'px';
         p.el.style.rotate = p.r.toFixed(2) + 'deg';
       });
+      mdx = 0; mdy = 0;
       if (moving) requestAnimationFrame(tick); else running = false;
     }
 
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) { box.classList.add('is-on'); return; }
+    footer.classList.add('is-pending');   // 도일리·문구도 푸터가 보일 때 등장
 
-    // 푸터가 35% 이상 보이면 한 번만 시작
+    // 푸터가 거의 다(80%) 보이면 한 번만 시작 — 화면이 푸터보다 낮으면 화면 높이 기준
     // (페이지 전체에 CSS zoom을 쓰고 있어 IntersectionObserver가 반응하지 않으므로 스크롤 위치로 직접 확인)
     var ticking = false;
     function check() {
       ticking = false;
       var r = footer.getBoundingClientRect();
       var visible = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
-      if (visible > r.height * 0.35) {
+      if (visible > Math.min(r.height, window.innerHeight) * 0.8) {
         window.removeEventListener('scroll', onScroll);
         window.removeEventListener('resize', onScroll);
-        drop();
+        burst();
       }
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
@@ -780,7 +737,7 @@
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var video = document.getElementById('i-video');
     var timer = null, safety = null, done = false, sceneBStarted = false;
-    var END_B = 7500;   // 영상이 끝난 뒤 레이스 장면 연출 길이(ms)
+    var END_B = 7800;   // 영상이 끝난 뒤 레이스 장면 연출 길이(ms)
 
     function finish() {
       if (done) return;
@@ -858,17 +815,13 @@
     var INOUT = 'cubic-bezier(.65, 0, .35, 1)';    // 매끄럽게 출발·정지
     var SOFT = 'cubic-bezier(.3, 1.1, .55, 1)';    // 착! 하고 아주 살짝만 튕김
 
-    // Portfolio 글자 경계(이미지 너비 대비 비율): 시작, P, o, r, t, f, o, l, i, o+꼬리
-    var LETTERS = [.05, .31, .39, .44, .54, .62, .70, .74, .78, 1];
-    function writeTitle(img, start, duration) {
-      var n = LETTERS.length - 1, frames = [];
-      function cut(v) { return 'inset(0 ' + (100 - v * 100).toFixed(1) + '% 0 0)'; }
-      for (var i = 0; i < n; i++) {
-        frames.push({ offset: i / n, clipPath: cut(LETTERS[i]), easing: 'ease-in-out' });   // 한 글자 쓰기
-        frames.push({ offset: (i + .8) / n, clipPath: cut(LETTERS[i + 1]), easing: 'linear' }); // 잠깐 펜을 뗌
-      }
-      frames.push({ offset: 1, clipPath: cut(1) });
-      play(img, frames, start, duration, 'linear');
+    // Portfolio: 부드러운 마스크 와이프(멈춤 없이 한 번에) → 끝나면 빛줄기가 한 번 훑고 지나감
+    // @property(CSS 사용자 속성 애니메이션)를 지원하지 않는 브라우저에서는 마스크가 무시되므로 페이드로 대체
+    var CAN_WIPE = !!(window.CSS && CSS.registerProperty);
+    function writeTitle(img, shine, start, duration) {
+      if (!CAN_WIPE) { play(img, [{ opacity: 0 }, { opacity: 1 }], start, duration * .6, 'ease-out'); return; }
+      play(img, [{ '--wipe': '0%' }, { '--wipe': '114%' }], start, duration, 'cubic-bezier(.45, .05, .4, 1)');
+      play(shine, [{ opacity: 1, '--shine': '-20%' }, { opacity: 1, '--shine': '120%' }], start + duration + 50, 1300, 'cubic-bezier(.45, 0, .55, 1)');
     }
 
     // 영상이 끝난 시점을 0으로 하는 레이스 장면 타임라인
@@ -889,17 +842,17 @@
       play(paper, [{ opacity: 0, transform: 'scaleY(.5)' }, { opacity: 1, offset: .15 }, { opacity: 1, transform: 'scaleY(1)' }], 2800, 460, SOFT);
       play(p10, [{ opacity: 1 }, { opacity: 0 }], 2800, 140, 'linear');
 
-      // 3. 클립이 내려와 종이를 집고(종이가 살짝 눌림), Portfolio가 왼쪽부터 한 글자씩 써짐
+      // 3. 클립이 내려와 종이를 집고(종이가 살짝 눌림), Portfolio가 왼쪽부터 부드럽게 써진 뒤 빛줄기가 훑고 지나감
       play(clip, [
         { opacity: 0, transform: 'translateY(-160px)' }, { opacity: 1, offset: .35 },
         { transform: 'translateY(5px)', offset: .75 }, { opacity: 1, transform: 'translateY(0px)' }
       ], 3400, 600, 'ease-out');
       play(paper, [{ transform: 'translateY(0px)' }, { transform: 'translateY(4px)' }, { transform: 'translateY(0px)' }], 3800, 300);
-      writeTitle(title, 4100, 1900);
+      writeTitle(title, $('i-shine'), 4100, 1600);
 
       // 4. 포장된 알약이 피그마 위치에 순서대로 등장
-      play(pill1, [{ opacity: 0, transform: 'translate(0px, 40px) scale(.97)' }, { opacity: 1, transform: 'translate(0px, 0px) scale(1)' }], 6100, 700, OUT);
-      play(pill2, [{ opacity: 0, transform: 'translate(0px, 40px) scale(.97)' }, { opacity: 1, transform: 'translate(0px, 0px) scale(1)' }], 6500, 700, OUT);
+      play(pill1, [{ opacity: 0, transform: 'translate(0px, 40px) scale(.97)' }, { opacity: 1, transform: 'translate(0px, 0px) scale(1)' }], 6400, 700, OUT);
+      play(pill2, [{ opacity: 0, transform: 'translate(0px, 40px) scale(.97)' }, { opacity: 1, transform: 'translate(0px, 0px) scale(1)' }], 6800, 700, OUT);
     }
   })();
 </script>
